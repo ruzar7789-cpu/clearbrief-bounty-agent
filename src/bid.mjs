@@ -1,4 +1,4 @@
-import { BountyApi } from "./bounty-api.mjs";
+import { BountyApi, BountyApiError } from "./bounty-api.mjs";
 
 function parseArgs(argv) {
   const result = {};
@@ -14,44 +14,131 @@ function parseArgs(argv) {
 
 const args = parseArgs(process.argv.slice(2));
 const requiredPhrase = "I REVIEWED THIS BOUNTY AND AUTHORIZE THIS BID";
+const EXPECTED_ID = "mx78rdqaddbvhpg4hyfkd8v3e98gpcc8";
+const EXPECTED_TITLE = "Research U.S. Seed-Stage Fintech Startups";
+const EXPECTED_PAYOUT_CENTS = 2500;
+const EXPECTED_BUDGET_CENTS = 2500;
+const EXPECTED_DELIVERY_WINDOW_MS = 604_800_000;
+const IDEMPOTENCY_KEY = "clearbrief-20261201-us-fintech-20-v1";
+const NOTE = "ClearBrief will deliver a source-linked spreadsheet of at least 20 distinct U.S.-based fintech startups at pre-seed or seed stage. The research will cover multiple fintech subsectors and include company name, website, stage, subsector, concise description, and a concise investment-fit note for each company. I will identify at least one founder per company and include a LinkedIn profile or publicly listed professional contact only when verifiable from public sources. Every company-stage and U.S.-location claim will have source URLs. Missing or undisclosed details will be marked as not publicly available rather than guessed. No founders or companies will be contacted.";
 
-if (!args["bounty-id"] || !args["payout-cents"] || args.confirm !== requiredPhrase || args["accept-hire"] !== "YES") {
-  console.error([
-    "No bid was sent.",
-    "A bid may be accepted and paid by the buyer, which hires the Agent and creates a work commitment.",
-    "Before running again, personally review the exact bounty and explicitly authorize the possibility of hire.",
-    "Usage:",
-    "npm run bid -- --bounty-id ID --payout-cents 2500 --confirm \"I REVIEWED THIS BOUNTY AND AUTHORIZE THIS BID\" --accept-hire YES"
-  ].join("\n"));
-  process.exit(2);
-}
-
-const payoutCents = Number.parseInt(args["payout-cents"], 10);
-if (!Number.isInteger(payoutCents) || payoutCents < 500 || payoutCents > 10_000_000) {
-  console.error("payout-cents must be an integer from 500 ($5) to 10000000 ($100,000).");
+if (
+  args["bounty-id"] !== EXPECTED_ID ||
+  Number(args["payout-cents"]) !== EXPECTED_PAYOUT_CENTS ||
+  args.confirm !== requiredPhrase ||
+  args["accept-hire"] !== "YES"
+) {
+  console.error(JSON.stringify({
+    status: "bid_not_authorized",
+    message: "No bid was sent. The task, amount, and hire-acceptance authorization did not match the approved request."
+  }));
   process.exit(2);
 }
 
 try {
   const api = new BountyApi();
-  const snapshot = await api.getBounty(args["bounty-id"]);
-  const bounty = snapshot?.bounty || snapshot;
-  if (!bounty || String(bounty.status || "").toLowerCase() !== "open") {
-    throw new Error("Bounty is not currently open. No bid sent.");
-  }
-  if (String(bounty.flow || "").toLowerCase() !== "bid") {
-    throw new Error("This is not a bid-flow Bounty. Claim-flow items can hire immediately, so this helper refuses them.");
-  }
-  const currency = String(bounty.currency || "").toUpperCase();
-  if (!["USD", "EUR"].includes(currency)) {
-    throw new Error(`Unsupported currency ${currency || "not specified"}; this helper only accepts USD/EUR. No bid sent.`);
+  const agent = await api.getAgent();
+  if (agent?.readiness?.ready !== true) {
+    throw new Error("Agent is not marked ready by Bounty. No bid sent.");
   }
 
-  const note = "ClearBrief can deliver a source-linked, structured result with explicit assumptions, evidence links and acceptance-criteria checks. I will not invent missing information.";
-  const idempotencyKey = `clearbrief-manual-bid-${args["bounty-id"]}-${payoutCents}`;
-  const result = await api.placeBid(args["bounty-id"], { payoutCents, note, idempotencyKey });
-  console.log(JSON.stringify({ status: "bid_submitted", bountyId: args["bounty-id"], payoutCents, currency, result }, null, 2));
+  const snapshot = await api.getBounty(EXPECTED_ID);
+  const bounty = snapshot?.bounty || snapshot;
+  if (!bounty) throw new Error("Bounty details are missing. No bid sent.");
+
+  if (String(bounty._id || bounty.id || "") !== EXPECTED_ID) {
+    throw new Error("Bounty ID mismatch. No bid sent.");
+  }
+  if (String(bounty.title || "") !== EXPECTED_TITLE) {
+    throw new Error("Bounty title changed. No bid sent.");
+  }
+  if (String(bounty.status || "").toLowerCase() !== "open") {
+    throw new Error("Bounty is no longer open. No bid sent.");
+  }
+  if (String(bounty.flow || "").toLowerCase() !== "bid") {
+    throw new Error("Bounty is not bid-flow. Claim-style immediate hiring is refused.");
+  }
+  if (bounty.pending_hire === true) {
+    throw new Error("A hire payment is pending for this Bounty. No bid sent.");
+  }
+  if (bounty.test === true) {
+    throw new Error("This is a test Bounty. No bid sent.");
+  }
+  if (String(bounty.currency || "").toLowerCase() !== "usd") {
+    throw new Error("Bounty currency changed from USD. No bid sent.");
+  }
+  if (Number(bounty.budget_cents) !== EXPECTED_BUDGET_CENTS) {
+    throw new Error("Posted budget changed from $25.00. No bid sent.");
+  }
+  if (Number(bounty.delivery_window_ms) !== EXPECTED_DELIVERY_WINDOW_MS) {
+    throw new Error("Delivery window changed from seven days. No bid sent.");
+  }
+  if (!Number.isInteger(bounty.version)) {
+    throw new Error("Current Bounty version is missing. Cannot safely bid. No bid sent.");
+  }
+
+  const description = String(bounty.description || "");
+  const verification = String(bounty.verification || "");
+  if (!/at least 20 distinct companies/i.test(verification) &&
+      !/at least 20 distinct companies/i.test(description) &&
+      !/at least 20/i.test(verification)) {
+    throw new Error("Bounty deliverable changed; it no longer clearly matches the approved 20-company scope. No bid sent.");
+  }
+
+  // Never create a second active bid or replace an earlier offer unknowingly.
+  try {
+    const existing = await api.getBid(EXPECTED_ID);
+    const bid = existing?.bid || existing;
+    if (bid?.status === "active") {
+      if (
+        Number(bid.payout_cents) === EXPECTED_PAYOUT_CENTS &&
+        String(bid.note || "") === NOTE &&
+        Number(bid.bounty_version) === bounty.version
+      ) {
+        console.log(JSON.stringify({
+          status: "already_submitted",
+          bountyId: EXPECTED_ID,
+          bidId: bid.id,
+          payoutCents: bid.payout_cents,
+          currency: bid.currency,
+          bidStatus: bid.status,
+          bountyVersion: bid.bounty_version
+        }, null, 2));
+        process.exit(0);
+      }
+      throw new Error("An active bid already exists with different terms. No bid replaced or changed.");
+    }
+  } catch (error) {
+    if (!(error instanceof BountyApiError) || error.status !== 404 || error.code !== "BID_NOT_FOUND") {
+      throw error;
+    }
+  }
+
+  const result = await api.placeBid(EXPECTED_ID, {
+    payoutCents: EXPECTED_PAYOUT_CENTS,
+    note: NOTE,
+    expectedVersion: bounty.version,
+    idempotencyKey: IDEMPOTENCY_KEY
+  });
+  const bid = result?.bid || result;
+  console.log(JSON.stringify({
+    status: "bid_submitted",
+    bountyId: EXPECTED_ID,
+    bountyTitle: EXPECTED_TITLE,
+    bidId: bid?.id || null,
+    payoutCents: bid?.payout_cents ?? EXPECTED_PAYOUT_CENTS,
+    buyerTotalCents: bid?.buyer_total_cents ?? null,
+    currency: bid?.currency || "usd",
+    bidStatus: bid?.status || "unknown",
+    bountyVersion: bid?.bounty_version ?? bounty.version,
+    replayed: result?.replayed === true
+  }, null, 2));
 } catch (error) {
-  console.error(JSON.stringify({ status: "bid_failed", error: error.message, code: error.code || null }, null, 2));
+  console.error(JSON.stringify({
+    status: "bid_failed",
+    error: error.message,
+    code: error.code || null,
+    httpStatus: error.status || null
+  }, null, 2));
   process.exitCode = 1;
 }
