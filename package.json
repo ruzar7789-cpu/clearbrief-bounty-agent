@@ -16,6 +16,7 @@
     "bid": "node src/bid.mjs",
     "bid:status": "node src/check-bid.mjs",
     "check:ai-prototype": "node src/check-ai-prototype.mjs",
-    "bid:ai-prototype": "node src/bid-ai-prototype.mjs"
+    "bid:ai-prototype": "node src/bid-ai-prototype.mjs",
+    "bid:ai-prototype-status": "node src/check-ai-prototype-bid.mjs"
   }
 }
