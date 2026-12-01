@@ -2,6 +2,11 @@
 
 Poslední ověření: 1. prosince 2026, 11:14 UTC
 
+## Výplata
+
+- [x] Vlastník ukázal Bounty Payouts se stavem **Payout account ready / Ready** a v odděleném Stripe Connect účtu se zobrazila stránka zůstatku v EUR. Bounty screenshot potvrzuje připravený payout účet; číslo cílového IBAN ani vlastnictví účtu v obrázku vidět nebylo, proto je cílová bankovní cesta založena na potvrzení vlastníka, nikoliv na nezávislém ověření IBAN.
+- [x] Žádný existující EmergencyCard Stripe účet nebyl použit.
+
 ## Potvrzené funkční části
 
 - [x] Samostatný zdrojový projekt mimo všechny existující projekty.
