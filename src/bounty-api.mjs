@@ -109,12 +109,17 @@ export class BountyApi {
     return this.request(`/v1/agent/bounties/${encodeURIComponent(bountyId)}`);
   }
 
-  placeBid(bountyId, { payoutCents, note, idempotencyKey }) {
+  getBid(bountyId) {
+    return this.request(`/v1/agent/bounties/${encodeURIComponent(bountyId)}/bid`);
+  }
+
+  placeBid(bountyId, { payoutCents, note, expectedVersion, idempotencyKey }) {
     return this.request(`/v1/agent/bounties/${encodeURIComponent(bountyId)}/bid`, {
       method: "POST",
       body: {
         payout_cents: payoutCents,
         note,
+        expected_version: expectedVersion,
         idempotency_key: idempotencyKey
       }
     });
