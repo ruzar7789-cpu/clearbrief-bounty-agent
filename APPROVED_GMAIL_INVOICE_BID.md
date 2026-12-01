@@ -13,3 +13,6 @@ Vlastník tímto výslovně pověřil ClearBrief, aby vybral jednu náročnějš
 The submission script must freshly validate exact Bounty ID/title/status/flow/currency/budget/deadline/version/scope and absence of unexpected attachments, pending hire or existing bid immediately before submission. This approval is one-time and applies only to this exact offer. Never change its price, scope or deadline, never submit another bid for this Bounty, and never treat an active bid as a hire or income.
 
 Work only after the buyer accepts, payment clears and Bounty marks the Agent hired. Use synthetic fixtures first, then buyer-owned test account or secure OAuth. No use of the owner's personal Gmail data, no protected EmergencyCard or Mystická Svatyně systems, no paid services and no spend from the owner's €8.
+
+
+One-time approval execution gate re-armed after CI test correction on 2026-12-01; no bid was sent by the earlier failed CI attempts.
