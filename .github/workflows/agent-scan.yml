@@ -122,3 +122,10 @@ jobs:
         env:
           BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
           BOUNTY_API_BASE_URL: https://api.trybounty.ai
+
+      - name: Check status of the three new research bids (read-only)
+        if: steps.credentials.outputs.configured == 'true'
+        run: npm run bid:new-status
+        env:
+          BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
+          BOUNTY_API_BASE_URL: https://api.trybounty.ai
