@@ -17,6 +17,10 @@ Datum aktualizace: 1. prosince 2026
 - [x] Pět automatických testů prošlo lokálně; JavaScript syntax checks prošly.
 - [x] Bez databáze a bez Stripe integrace.
 
+## Aktivace po uložení secretu — 1. prosince 2026
+
+Vlastník potvrdil uložení nového Bounty API key do GitHub Actions Secrets. Před tímto potvrzením proběhly tři GitHub Actions běhy, které úspěšně provedly testy, ale sken Bounty přeskočily, protože secret tehdy nebyl nastaven. Následující commit spustí nový push workflow; výsledek API připojení je nutné ověřit v nejnovějším běhu.
+
 ## Co není připojeno / ověřeno
 
 - [ ] Bounty účet/Agent a Agent API key — vlastník musí vytvořit v Bounty Agents dashboardu.
