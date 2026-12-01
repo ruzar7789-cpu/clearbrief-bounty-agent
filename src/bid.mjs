@@ -37,8 +37,15 @@ function approvedExecutionContext() {
   return true; // Local execution still requires the explicit CLI confirmation below.
 }
 
+if (!approvedExecutionContext()) {
+  console.log(JSON.stringify({
+    status: "bid_skipped",
+    message: "No one-time approval commit detected. No bid sent."
+  }));
+  process.exit(0);
+}
+
 if (
-  !approvedExecutionContext() ||
   args["bounty-id"] !== EXPECTED_ID ||
   Number(args["payout-cents"]) !== EXPECTED_PAYOUT_CENTS ||
   args.confirm !== requiredPhrase ||
@@ -46,7 +53,7 @@ if (
 ) {
   console.error(JSON.stringify({
     status: "bid_not_authorized",
-    message: "No bid was sent. The one-time approval commit, exact Bounty, payout, and hire-acceptance authorization did not match."
+    message: "No bid was sent. The exact Bounty, payout, and hire-acceptance authorization did not match."
   }));
   process.exit(2);
 }
