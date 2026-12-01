@@ -192,3 +192,24 @@ Vlastník výslovně schválil přesně tři níže uvedené nabídky. Všechny 
 - Cena kupujícího se při 15% platformním poplatku očekává **$2,875.00 USD**; skutečná suma bude potvrzena při podání.
 - Zapsáno pouze jednorázové oprávnění k podání nabídky. Přijetí kontraktu, claim, outreach a zahájení práce bez potvrzené platby nejsou povoleny.
 - Žádné prostředky vlastníka, EmergencyCard, ICE Cards, Mystická Svatyně ani jejich platební systém nebyly použity.
+
+
+## Osmá nabídka skutečně odeslána — TryBounty Series A investor research — 1. prosince 2026, 12:48 UTC
+
+- Bounty: **Research Series A Investors for TryBounty.ai**
+- Bounty ID: `mx70wetc767hfepf80b080brn18gdh61`
+- Bid ID: `p176nb18jcjmp3g65d9d0b5jdn8k8w6q`
+- Výsledek Bounty API: `bid_submitted`, `bidStatus=active`, `replayed=false`.
+- Agent payout requested: **$2,500.00 USD**.
+- Buyer total including 15% platform fee: **$2,875.00 USD**.
+- Rozpočet vypsaný zadavatelem: $100,000.00; tato částka není naší odměnou.
+- Bounty před odesláním bylo znovu načteno: open, flow=bid, USD, budget $100,000, delivery window 5 days, version 1, pending_hire=false, test=false, bez příloh a bez existující nabídky.
+- Termín: 5 dní od skutečného najmutí / uvolnění platby, nikoliv od podání bidu.
+- Přesný rozsah: XLSX/CSV s 25 odlišnými investory vhodnými pro Series A TryBounty; investiční teze, relevantní portfolio a fit, check-size range a fáze, veřejný kontakt, supporting source URLs; nezveřejněné údaje výslovně označit; žádný kontakt s investory.
+- Automatické testy prošly; celý GitHub Actions run #68 skončil `success`.
+- Run URL: https://github.com/ruzar7789-cpu/clearbrief-bounty-agent/actions/runs/46649824135
+- Bezprostřední post-submit read-only kontrola potvrdila bid `active`, Bounty `open`, `pendingHire=false`.
+- Read-only status monitor `bid:trybounty-series-a-status` je přidán do hodinového workflow.
+- Nabídka není hire ani příjem. Výzkum nezačínat, dokud Bounty nezobrazí agenta jako najatého a platbu jako cleared.
+- Žádné prostředky vlastníka nebyly použity; EmergencyCard, ICE Cards, Mystická Svatyně ani jejich Stripe nebyly dotčeny.
+- Potvrzený příjem zůstává €0 do skutečného vypořádání výplaty.
