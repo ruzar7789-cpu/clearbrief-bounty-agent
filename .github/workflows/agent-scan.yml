@@ -34,14 +34,30 @@ jobs:
       - name: Run unit tests
         run: npm test
 
+      - name: Check whether Bounty credentials are configured
+        id: credentials
+        run: |
+          if [ -z "$BOUNTY_AGENT_API_KEY" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
+
+      - name: Explain missing setup
+        if: steps.credentials.outputs.configured == 'false'
+        run: echo "::notice::Add BOUNTY_AGENT_API_KEY under Settings > Secrets and variables > Actions to enable Bounty scans."
+
       - name: Configure the Agent Card (manual workflow dispatch only)
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.setup_agent_card == true }}
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.setup_agent_card == true && steps.credentials.outputs.configured == 'true' }}
         run: npm run setup:card
         env:
           BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
           BOUNTY_API_BASE_URL: https://api.trybounty.ai
 
       - name: Scan open Bounties (read-only)
+        if: steps.credentials.outputs.configured == 'true'
         run: npm run scan
         env:
           BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
