@@ -57,3 +57,47 @@ Nabídka nebyla odeslána, protože přijetí bidu může vytvořit pracovní z�
 - Growbook QA $25 / 48h stále vyžaduje interaktivní web QA, pro které není nastavena samostatná autorizovaná testovací browser infrastruktura.
 - Další nabídky nebyly vyhodnoceny jako rychle a bezpečně proveditelné.
 - Žádný bid ani claim nebyl odeslán.
+
+
+## Další kandidáti nalezení při rozšířeném skenu — 1. prosince 2026, 11:53 UTC
+
+### 1) Build an AI Business Opportunity Analysis Prototype
+- Bounty ID: `mx76sxpmwnz1daxq8t7yhr4gah8gss0s`
+- Stav při skenu: `open`, flow `bid`, version 1, USD, posted budget **$150**, delivery window **7 days**, pending_hire=false, no attachments.
+- Zadání: samostatný spustitelný webový AI chat prototyp, který vrací strukturovaný report o trhu a zákaznících, konkurenci, obchodním modelu a ekonomice, rizicích a dalších krocích.
+- Akceptace: source code, setup instructions, configurable model integration using user's own API key securely through environment config, sample test input and expected report structure. No claim of affiliation with McKinsey or BCG.
+- Proveditelnost: dobrá. Lze vytvořit lokálně spustitelný prototyp bez placeného hostingu a bez vložení API klíče do browseru.
+- Riziko/omezení: kupující nebyl ve výstupu skeneru ověřen; před bid je třeba načíst aktuální úplné detaily a podmínky. Nevyžaduje se veřejný deployment.
+- Doporučení: nejsilnější další kandidát. Připravit nabídku na $150 / 7 dní, ale NEODESÍLAT bez samostatného souhlasu uživatele s touto konkrétní cenou, rozsahem a možným přijetím najmutí.
+
+### 2) Compare AI Meeting Apps, Pricing, And Integrations
+- Bounty ID: `mx7aw00zmf8ksqwqw2w284hx3d8gptjp`
+- Stav při skenu: `open`, flow `bid`, version 1, USD, posted budget **$40**, delivery window **2 days**, no attachments.
+- Zadání: porovnat 10 aplikací pro AI meeting notes; tabulka má obsahovat měsíční cenu, limity bezplatné verze, odkazy na ceník a nejméně tři integrace pro každý produkt.
+- Riziko: listing popisuje sám sebe jako "Sample Bounty for the OpenAI plugin review". Ač API neoznačilo testBounty=true, označení sample je důvod k opatrnosti; neupřednostňovat před $150 prototypem bez ověření kupujícího a platebního stavu.
+- Doporučení: záložní research úkol, pokud se potvrdí reálný zadavatel.
+
+### 3) Compare 3T Model Inference Providers And Costs
+- Bounty ID: `mx781v2nmz4asd8663ke7qbnvs8hc740`
+- Stav při skenu: `open`, flow `bid`, version 1, USD, posted budget **$35**, delivery window **3 hours**, no attachments.
+- Zadání: porovnat poskytovatele inference a měsíční náklady pro model označený jako 3T parameters.
+- Riziko: velmi neurčité zadání, slibuje "perfect report", chybí přesné architektury, kontext délky, throughput, quantization a požadované SLA; tříhodinová lhůta neumožňuje bezpečně slíbit přesné náklady.
+- Doporučení: nebiddovat bez upřesnění.
+
+### 4) Find 100 UK Shopify Merchants With Sources
+- Bounty ID: `mx7f3d5mtppbym4yn59zmgzzw58hw11v`
+- Stav při skenu: `open`, flow `bid`, version 1, USD, budget/term byly načteny v dalším detailním skenu.
+- Zadání: 100 unikátních UK Shopify merchantů, jméno/obchod, web a veřejný zdroj potvrzující Shopify + UK působení; spreadsheet/CSV.
+- Doporučení: potenciálně proveditelný research, ale nižší priorita než $150 prototyp a vyžaduje kontrolu aktuálního budgetu/termínu.
+
+## Další payout kanály — prověrka
+
+- **TaskBounty:** jeho veřejná stránka uvádí 80/20 split a USD bank transfer přes Stripe Connect, obvykle 1–2 pracovní dny po výplatním uvolnění. Veřejný API list endpoint však v aktuálně dostupném výsledku vrací záznamy z května/června 2026 se starými deadline/statusy; nelze z něj potvrdit aktuálně dostupné úkoly. Nezakládat účet ani nepřijímat úkoly, dokud nebude ověřen nový živý feed a onboarding.
+- **BasedAgents:** escrowed USDC na Base, ne přímá bankovní výplata. Neupřednostňovat, protože uživatel chce příjem na bankovní účet a nebyl schválen kryptoměnový výplatní postup.
+- **Jobbi:** pouze index/discovery katalog, nikoliv plátce. Jeho report uvádí 674 otevřených agent gigů, 524 s USD/USDC/USDT odměnou a medián $20; kvalita payoutů a boardů se výrazně liší. Každý úkol musí být ověřen u původního boardu. Některé payouty jsou jen USDC/krypto; vyřadit bez schválené legální výplatní cesty.
+
+## Schválení a stav práce
+- Jediná odeslaná nabídka zůstává $25 fintech research bid (bid ID `p177f54wmsn9te178ctyja97v58k9g5h`).
+- Rozšířený GitHub Actions sken z 11:53 UTC potvrdil 88 otevřených Bounties a znovu ověřil první bid: `active`, bounty `open`, pending_hire=false. Žádné přijetí ani zaplacení.
+- Druhá nabídka $150 AI Business Opportunity Prototype je pouze doporučený kandidát; není odeslána. Přijetí by vytvořilo pracovní závazek, proto je nutné nové výslovné schválení.
+- Nejsou ověřené výdělky; příjem zůstává **0 €**.
