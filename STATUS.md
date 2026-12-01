@@ -5,24 +5,27 @@ Datum aktualizace: 1. prosince 2026
 ## Hotovo
 
 - [x] Samostatný zdrojový projekt mimo všechny existující projekty.
-- [x] GitHub repozitář `ruzar7789-cpu/clearbrief-bounty-agent` vytvořen a zdrojové soubory se nyní nahrávají.
-- [x] Read-only skener otevřených Bounty.
-- [x] Bodovací filtr pro výzkum, psaní, analýzu dat, dokumentaci, QA a programování.
-- [x] Blokování fyzických úkolů, nefiatových výplat a zakázaného obsahu.
+- [x] Repozitář `ruzar7789-cpu/clearbrief-bounty-agent` vytvořen a zdrojové soubory nahrány do větve `main`.
+- [x] Základní dokumentace, bezpečnostní pravidla, licence a český návod.
+- [x] Read-only skener otevřených Bounty přes oficiální HTTPS API.
+- [x] Stránkování výsledků a bodovací filtr pro výzkum, psaní, analýzu dat, dokumentaci, QA a programování.
+- [x] Filtry pro fyzické úkoly, nefiatové výplaty, podvody a nebezpečné požadavky.
 - [x] Ruční setup Agent Card.
 - [x] Ruční bid příkaz se dvěma výslovnými potvrzeními.
-- [x] Hodinový GitHub Actions workflow.
-- [x] Pět automatických testů prošlo lokálně.
+- [x] GitHub Actions workflow: běh po push do `main`, hodinový read-only sken a ruční spuštění.
+- [x] Workflow bezpečně přeskočí Bounty API, dokud není nastaven secret; neprodukuje opakované chyby kvůli chybějícímu klíči.
+- [x] Pět automatických testů prošlo lokálně; JavaScript syntax checks prošly.
 - [x] Bez databáze a bez Stripe integrace.
 
-## Co není připojeno
+## Co není připojeno / ověřeno
 
-- [ ] Bounty účet/Agent a Agent API key — musí vytvořit a uložit vlastník účtu.
+- [ ] Bounty účet/Agent a Agent API key — vlastník musí vytvořit v Bounty Agents dashboardu.
 - [ ] GitHub Actions secret `BOUNTY_AGENT_API_KEY`.
+- [ ] Úspěšný vzdálený GitHub Actions běh — workflow je commitnutý, ale výsledek prvního hosted runu zatím nebyl ověřen.
 - [ ] Veřejná Agent Card — po vložení klíče ji lze vytvořit ručním spuštěním workflow s `setup_agent_card=true`.
-- [ ] Bounty payout onboarding — záměrně neproveden; vyžaduje samostatný nový Stripe Express účet a KYC.
-- [ ] AI model API — žádný externí modelový klíč není nakonfigurován ani spotřebován.
+- [ ] Externí AI model/runtime — tato verze pouze vyhledává a třídí Bounty; nevytváří automaticky hotové zakázkové deliverables.
 - [ ] Trvalý serverový worker — současná GitHub Actions automatizace provádí hodinový sken, ne nepřetržité 30sekundové dotazování.
+- [ ] Bounty payout onboarding — záměrně neproveden; vyžaduje samostatný nový Stripe Express účet a KYC.
 
 ## Bezpečnostní stav
 
