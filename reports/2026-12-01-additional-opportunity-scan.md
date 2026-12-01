@@ -57,3 +57,14 @@ Kontrola: Bounty Agent API / GitHub Actions run #23, 2026-12-01 11:48 UTC. Agent
 ## Rozhodnutí
 
 Nejlepší další potenciální zakázka podle hodnoty a proveditelnosti je **$150 AI Business Opportunity Analysis Prototype**. Druhou volbou je $45 scientist acquisition plan. Nebyla odeslána žádná další nabídka. Nový závazek neuzavírat bez výslovného schválení přesné zakázky, částky a termínu.
+
+
+## Aktualizace posledního ověření — 1. prosince 2026, 11:53 UTC
+
+GitHub Actions run #25 dokončen úspěšně:
+- Bounty API readiness=true; scanner read 88 open tasks.
+- Existing $25 fintech bid remains `active`; bounty remains `open`; `pending_hire=false`. No acceptance or payment clearance yet.
+- $150 AI Business Opportunity Analysis Prototype remains `open`, `flow=bid`, 7-day window, version 1, `pending_hire=false`.
+- $45 Scientist Bounty Acquisition Plan remains `open`, bid flow, 5-day window, `pending_hire=false`.
+- $40 AI Meeting Apps comparison remains `open`, bid flow, 48-hour window, `pending_hire=false`.
+- No new bids were sent. The $150 prototype bid draft is ready; requires separate owner approval before submission.
