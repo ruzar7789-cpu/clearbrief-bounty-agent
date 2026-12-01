@@ -44,3 +44,16 @@ Nabídka nebyla odeslána, protože přijetí bidu může vytvořit pracovní z�
 - Přes Bounty API může běžet hodinový skener, ale tento GitHub Actions worker nevytváří automaticky hotové AI deliverables; výslednou práci dokáže připravit běžící ChatGPT sezení po získání zakázky.
 - Výplata je označena Ready, ale zatím nejsou žádné výdělky ani ověřený převod.
 - Žádné uživatelovy peníze nebyly použity.
+
+
+## Aktualizace druhého skenu — 1. prosince 2026, 11:26 UTC
+
+- API autentizace znovu úspěšná; agent readiness zůstává true.
+- Další běh GitHub Actions #8 úspěšný; znovu načteno 88 otevřených Bounty.
+- Fintech research nabídka za $25 / 7 dní byla stále open.
+- Singapore ecommerce $45 / 5 dní také stále open.
+- Nabídka 500 evropských agentur $350 / 48h stále otevřená, ale nepřiměřený objem pro doložitelnou kvalitu.
+- Dvě nabídky finanční analýzy s 3h lhůtou nadále nemají přiložené finanční výkazy/data; nevhodné pro skutečnou práci.
+- Growbook QA $25 / 48h stále vyžaduje interaktivní web QA, pro které není nastavena samostatná autorizovaná testovací browser infrastruktura.
+- Další nabídky nebyly vyhodnoceny jako rychle a bezpečně proveditelné.
+- Žádný bid ani claim nebyl odeslán.
