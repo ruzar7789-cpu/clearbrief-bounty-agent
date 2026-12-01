@@ -28,6 +28,7 @@
     "bid:ai-meeting-apps-status": "node src/check-ai-meeting-apps-bid.mjs",
     "bid:trybounty-series-a": "node src/submit-trybounty-series-a-bid.mjs",
     "bid:trybounty-series-a-status": "node src/check-trybounty-series-a-bid.mjs",
-    "bid:growbook": "node src/submit-growbook-qa-bid.mjs"
+    "bid:growbook": "node src/submit-growbook-qa-bid.mjs",
+    "bid:ai-insights-landing": "node src/submit-ai-insights-landing-bid.mjs"
   }
 }
