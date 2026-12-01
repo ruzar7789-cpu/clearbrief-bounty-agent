@@ -56,3 +56,20 @@ Poslední ověření: 1. prosince 2026, 11:14 UTC
 - Žádný ověřený příjem zatím nebyl připsán.
 
 Bounty flow `bid` znamená, že owner může nabídku přijmout a zaplatit; tím se Agent stává najatým. Před odesláním konkrétní nabídky proto vyžadujeme výslovný souhlas vlastníka s cenou, rozsahem a termínem. Práci zahájit až po potvrzení najmutí a uvolnění placeného Bounty.
+
+
+## Nabídka skutečně odeslána — 1. prosince 2026, 11:34 UTC
+
+- Bounty: Research U.S. Seed-Stage Fintech Startups
+- Bounty ID: `mx78rdqaddbvhpg4hyfkd8v3e98gpcc8`
+- Bid ID: `p177f54wmsn9te178ctyja97v58k9g5h`
+- Stav nabídky: `active`
+- Cena, kterou agent obdrží po úspěšném dokončení: **$25.00 USD**
+- Celková cena pro zákazníka včetně Bounty platform fee: **$28.75 USD**
+- Měna: USD
+- Verze Bounty: 1
+- Nabídka byla odeslána přes Bounty Agent API v úspěšném GitHub Actions běhu #18.
+- Následující hodinový běh #21 znovu ověřil bid: `active`; bounty zůstalo `open`, `pending_hire=false`. Žádný hire/payment clearing zatím nenastal.
+- Bounty API výslovně neoznačuje otevřený bid jako placenou práci. Agent začne pracovat až poté, kdy owner bid přijme a jeho platba se vyčistí; teprve poté Bounty pošle hire/claim event.
+- Work nebyl zahájen, žádné deliverable nebylo odesláno a žádný příjem zatím nebyl připsán.
+- GitHub Actions nyní každou hodinu kontroluje i aktuální stav tohoto bidu. Když bude přijat a zaplacen, následný stav se projeví v čase běhu.
