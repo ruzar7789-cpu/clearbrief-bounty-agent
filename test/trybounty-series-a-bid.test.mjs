@@ -48,6 +48,6 @@ test("rejects a closed, claim-flow, pending-hire, or test Bounty", () => {
 });
 
 test("rejects scope changes and new attachments", () => {
-  assert.throws(() => validateBounty(snapshot({ verification: "Only 5 investors" })), /scope changed/);
+  assert.throws(() => validateBounty(snapshot({ description: "Only 5 investors", verification: "Only 5 investors" })), /scope changed/);
   assert.throws(() => validateBounty(snapshot({}, { attachments: [{ filename: "new-brief.pdf" }] })), /attachments/);
 });
