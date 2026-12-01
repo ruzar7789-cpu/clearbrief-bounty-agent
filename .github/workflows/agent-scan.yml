@@ -192,3 +192,10 @@ jobs:
         env:
           BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
           BOUNTY_API_BASE_URL: https://api.trybounty.ai
+
+      - name: Submit one-time approved 300-company website leads bid
+        if: steps.credentials.outputs.configured == 'true'
+        run: npm run bid:300-company-leads
+        env:
+          BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
+          BOUNTY_API_BASE_URL: https://api.trybounty.ai
