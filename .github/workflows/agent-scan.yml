@@ -101,3 +101,24 @@ jobs:
         env:
           BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
           BOUNTY_API_BASE_URL: https://api.trybounty.ai
+
+      - name: Submit one-time approved 30-day scientist acquisition plan bid
+        if: steps.credentials.outputs.configured == 'true'
+        run: npm run bid:scientist-plan
+        env:
+          BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
+          BOUNTY_API_BASE_URL: https://api.trybounty.ai
+
+      - name: Submit one-time approved Vantemio investor research bid
+        if: steps.credentials.outputs.configured == 'true'
+        run: npm run bid:vantemio-investors
+        env:
+          BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
+          BOUNTY_API_BASE_URL: https://api.trybounty.ai
+
+      - name: Submit one-time approved Mumbai healthcare agency research bid
+        if: steps.credentials.outputs.configured == 'true'
+        run: npm run bid:mumbai-agencies
+        env:
+          BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
+          BOUNTY_API_BASE_URL: https://api.trybounty.ai
