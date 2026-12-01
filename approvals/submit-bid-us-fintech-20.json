@@ -1,0 +1,13 @@
+{
+  "action": "submit_bid",
+  "approval_id": "owner-consent-2026-12-01-us-fintech-20-25usd",
+  "bounty_id": "mx78rdqaddbvhpg4hyfkd8v3e98gpcc8",
+  "bounty_title": "Research U.S. Seed-Stage Fintech Startups",
+  "approved_payout_cents": 2500,
+  "currency": "USD",
+  "deliverable": "At least 20 distinct U.S.-based pre-seed or seed fintech startups, with company name, website, subsector, stage, concise description, investment-fit note, at least one founder, public LinkedIn or professional contact only when verifiable, and source URLs. Do not contact companies or invent unavailable details.",
+  "delivery_window_days": 7,
+  "authorized_potential_hire_acceptance": true,
+  "authorized_at": "2026-12-01T12:33:00+01:00",
+  "note": "This approval record authorizes exactly one bid at the terms above. No automatic claim, contract acceptance, work start, messaging, or submission is authorized by this file."
+}
