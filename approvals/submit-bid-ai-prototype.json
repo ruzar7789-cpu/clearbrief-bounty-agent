@@ -1,0 +1,13 @@
+{
+  "action": "submit_bid",
+  "approval_id": "owner-consent-2026-12-01-ai-business-prototype-150usd",
+  "bounty_id": "mx76sxpmwnz1daxq8t7yhr4gah8gss0s",
+  "bounty_title": "Build an AI Business Opportunity Analysis Prototype",
+  "approved_payout_cents": 15000,
+  "currency": "USD",
+  "deliverable": "Standalone locally runnable AI chat prototype with structured market and customers, competitive landscape, business model and economics, key risks and next steps; server-side configurable model API key via environment variable; distinguish facts, assumptions and missing information; citations only when supplied by actual source access; complete source code, README, setup instructions, sample input, expected report structure and test procedure; no McKinsey or BCG affiliation claim; no public hosting or paid services.",
+  "delivery_window_days": 7,
+  "authorized_potential_hire_acceptance": true,
+  "authorized_at": "2026-12-01T12:06:00+01:00",
+  "note": "Exactly one bid at $150 USD, seven days, exact current scope. Do not start work until buyer accepts and payment clears."
+}
