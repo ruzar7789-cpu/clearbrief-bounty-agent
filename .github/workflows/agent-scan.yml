@@ -67,6 +67,13 @@ jobs:
           MIN_PAYOUT_CENTS: "1000"
           MAX_PAGES: "20"
 
+      - name: Check the approved fintech bid status (read-only)
+        if: steps.credentials.outputs.configured == 'true'
+        run: npm run bid:status
+        env:
+          BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
+          BOUNTY_API_BASE_URL: https://api.trybounty.ai
+
       - name: Submit one-time approved fintech bid (script verifies exact commit approval)
         if: steps.credentials.outputs.configured == 'true'
         run: npm run bid -- --bounty-id mx78rdqaddbvhpg4hyfkd8v3e98gpcc8 --payout-cents 2500 --confirm "I REVIEWED THIS BOUNTY AND AUTHORIZE THIS BID" --accept-hire YES
