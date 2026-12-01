@@ -138,3 +138,23 @@ Vlastník výslovně schválil přesně tři níže uvedené nabídky. Všechny 
 - Do not submit duplicate bids. Do not start work until Bounty shows the Agent is hired and the buyer's payment has cleared.
 - No money was spent by the owner. No work has started and no income has been received.
 - No EmergencyCard / ICE Cards / Mystická Svatyně system or Stripe account was accessed or changed.
+
+
+## Šestá nabídka odeslána — Gmail Invoice Payment Tracking Agent — 1. prosince 2026, 12:27 UTC
+
+- Vybraný kandidát: **Build Gmail Invoice Payment Tracking Agent**.
+- Bounty ID: `mx78kts0nkr5r6cw6qeer2v9mx8jvk1t`
+- Bid ID: `p1761rmrfawwqc1wt9f7htgdk58k8zr8`
+- Bounty před odesláním znovu načteno: open, flow=bid, USD, budget $120.00, delivery window 48 hodin, version 1, pending_hire=false, test=false, bez příloh a bez existující nabídky.
+- API výsledek: `bid_submitted`, `bidStatus=active`, `replayed=false`.
+- Agent payout requested: **$120.00 USD**.
+- Buyer total including 15% platform fee: **$138.00 USD**.
+- Term: 48 hodin počítaných od skutečného najmutí / uvolnění platby, nikoliv od podání bidu.
+- Přesný schválený rozsah: spustitelný Node.js Gmail invoice/payment-tracking agent; Gmail read-only OAuth; Google Sheets zápis/upsert; rozpoznání faktury a platebního stavu; deduplikace a aktualizace záznamů; setup guide; spreadsheet template; syntetické Gmail fixtures a opakovatelný test/demo režim; šifrované lokální uložení OAuth tokenů; žádné odesílání emailů ani ukládání celých těl zpráv; bez placených služeb a veřejného hostingu. Kupující dodá vlastní Google OAuth konfiguraci a autorizovaný testovací účet bezpečným tokem, nikoliv heslem/chatem.
+- Implementační plán je zvládnutelný v daném limitu; živý test na skutečném Gmail účtu však vyžaduje buyer-owned OAuth client a test account. Syntetický demo režim bude plně testovatelný i bez tajemství.
+- Jednorázový submit guard ověřuje přesné ID, název, cenu, měnu, 48h lhůtu, stav, flow, scope, přílohy a existující nabídku. 15 automatických testů prošlo v run #56, po opravě testu příloh; run #57 potvrdil úspěšné podání.
+- Run URL: https://github.com/ruzar7789-cpu/clearbrief-bounty-agent/actions/runs/46646201908
+- Nový read-only monitor `bid:gmail-invoice-status` je přidán do hodinového workflow. Workflow push po přidání monitoru provede první kontrolu stavu.
+- Nezačínat implementaci, dokud Bounty nezobrazí agenta jako najatého a platbu jako cleared. Aktivní bid není hire ani příjem.
+- Žádné prostředky vlastníka nebyly použity; EmergencyCard, ICE Cards, Mystická Svatyně ani jejich Stripe nebyly dotčeny.
+- Potvrzený příjem zůstává €0 do skutečného vypořádání výplaty.
