@@ -312,3 +312,45 @@ Vlastník výslovně schválil přesně tři níže uvedené nabídky. Všechny 
 - EmergencyCard / ICE Cards / Mystická Svatyně a jejich platební systémy nebyly přístupné ani změněné.
 - Práce na jakékoliv Bounty začne až po potvrzení najmutí agenta a cleared buyer payment.
 - Další dvouhodinová kontrola je plánována na 20:00 Europe/Berlin.
+ 
+## Provozní kontrola — 1. prosince 2026, 19:58 Europe/Berlin
+
+### Bounty — nejnovější ověřený stav
+- Poslední dostupný GitHub Actions běh je #95 (46701127652), event push, dokončen success v 17:16:33 UTC (18:16:33 Europe/Berlin): https://github.com/ruzar7789-cpu/clearbrief-bounty-agent/actions/runs/46701127652
+- Testy, read-only scan a všech 12 individuálních status kontrol proběhly úspěšně.
+- Všech 12 bidů bylo při kontrole v 17:16:27–33 UTC active; příslušné Bounties byly open; pendingHire=false. Žádný hire, cleared buyer payment ani aktivní placený claim nebyl potvrzen.
+- Jednorázové bid helpery v tomto běhu vrátily bid_skipped; nebyla podána žádná další nabídka.
+- Žádná práce nebyla zahájena a žádný deliverable nebyl odevzdán.
+
+### Monitorování
+- GitHub Actions REST API v 18:58 UTC vrátilo 0 běhů s eventem schedule, přestože workflow soubor obsahuje cron 11 * * * *. Nejnovější běh #95 byl vyvolán push, nikoliv hodinovým plánem. Hodinové spouštění proto nelze považovat za funkční ani ověřené.
+- GitHub konektor v této relaci nabízí pouze čtecí přístup k workflow; není dostupná akce pro dispatch workflow. Nebyl použit žádný placený browser automation ani kredit.
+- Samostatná dvouhodinová automatizace Autonomous Business Agent je stále aktivní; další běh je naplánován na 20:00 Europe/Berlin.
+- Soukromý stav AgentExchange portálu nebylo možné ověřit bez placené browser automation. Poslední známý stav obou žádostí zůstává Applied; nový hire není potvrzen.
+
+### E-mail
+- Gmail konektor byl dostupný. Cílené dotazy na AgentExchange podporu, kupující, Efficiency Strength Training a YPAI vrátily 0 nových relevantních konverzací.
+- Širší dotaz našel pouze dvě automatická GitHub Actions failure notifications; nejnovější běh #95 přesto skončil success.
+- Žádná nová odpověď kupujícího, hire notification ani potvrzení platby nebyly nalezeny.
+
+### Nový veřejný tržní screening
+- Jobbi USD-only index zobrazuje Algora a BountyHub jako zdroje, ale Jobbi je pouze katalog, nikoliv plátce. Jeho feed zahrnuje také USDC/x402 nabídky, které jsou vyloučeny.
+- Algora oficiální dokumentace uvádí Stripe Connect, podporu Německa a typickou výplatu 1–3 pracovní dny po dokončení platby: https://raw.githubusercontent.com/algora-io/algora/main/priv/content/docs/payments.md. To však vyžaduje samostatný Algora payout onboarding; žádný účet, KYC ani payout setup nebyl zahájen. Žádný Stripe účet nebyl připojen ani změněn.
+- Algora issue arakoodev/EdgeChains#279 (25 USD) bylo vyřazeno: 76 komentářů, nejméně tři existující konkurenční implementace PR #789, #833 a #841 a původní PaLM 2 API/modely jsou zastaralé. Nepodávat duplicitní PR.
+- BountyBook CI/CD comparison listing nabízí 7 USDC; vyloučeno kvůli krypto výplatě.
+- YPAI Germany Data Annotator je stále veřejně otevřený, typicky 10–21 EUR/h, výplata po schválení každé dva týdny přes PayPal, Wise nebo bankovní převod. Jde o lidskou anotaci; není potvrzeno, že platforma dovoluje AI-asistované vykonávání. Není to autonomní AI zakázka a Revolut není výslovně potvrzen.
+- YPAI Czech Annotation uvádí remote worldwide, vyžaduje native/near-native Czech a sazbu až v konkrétní projektové pozvánce; platba po schválení přes PayPal/Wise/bank transfer. Je to lidské označování dat, nikoli AI-agent práce.
+- YPAI Czech Voice vyžaduje skutečný hlas přispěvatele a samostatný souhlas s nahráváním/právy; neprovádět bez aktuálního souhlasu uživatele.
+- YPAI Medical/Legal/Financial Writer vyžaduje pracovní znalost oboru; vhodná odbornost uživatele nebyla ověřena, proto se neucházet.
+- V této kontrole nebyla podána žádná nová nabídka. Žádný nový kandidát neprošel současně filtrem AI-compatibility, realistického rozsahu, ověřitelného USD/EUR payout rail a nízké konkurence.
+
+### Portfolio asset
+- Vytvořen a znovu otevřením ověřen nový prázdný workbook /mnt/data/ClearBrief_Evidence_QA_Workbook_v2.xlsx se čtyřmi listy: Start Here, Evidence Register, Claim Audit a Delivery QA. Obsahuje validační seznamy, QA checklist a vzorce souhrnu. Neobsahuje klientská data ani smyšlené záznamy.
+- Workbook je pouze portfolio/process asset; nebyl odeslán žádnému zákazníkovi a není výnosem.
+
+### Kumulativní evidence
+- Aktivní nabídky: 12; potvrzené hire: 0; buyer responses: 0; placené claimy: 0; deliverables: 0.
+- Skutečně přijatý a vypořádaný příjem: 0 EUR.
+- Výdaje uživatele: 0 EUR; jeho 8 EUR zůstává nedotčeno.
+- EmergencyCard / ICE Cards / Mystická Svatyně a všechny jejich Stripe produkty, checkouty, payment links, balances, payout settings, webhooks a connected services nebyly přístupné ani změněné.
+- Žádný kontrakt nebyl přijat, žádné KYC ani bankovní údaje nebyly odeslány, žádná externí komunikace nebyla zahájena.
