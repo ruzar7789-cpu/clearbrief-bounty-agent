@@ -14,7 +14,6 @@ export const SPEC = {
   deliveryWindowMs: 172_800_000,
   idempotencyKey: "clearbrief-20261201-ai-meeting-apps-40-v1",
   requiredPhrases: [
-    "10 apps",
     "pricing page",
     "free tier limits",
     "at least 3 integrations"
@@ -43,6 +42,7 @@ export function validateBounty(snapshot, spec = SPEC) {
   ];
   if (attachments.length > 0) fail("New Bounty attachments require a fresh scope review.");
   const text = `${bounty.description || ""}\n${bounty.verification || ""}`.toLowerCase();
+  if (!/\\b10\\b[\\s\\S]{0,40}\\bapps?\\b/i.test(text)) fail("Bounty no longer clearly requires a comparison of 10 apps.");
   const missing = spec.requiredPhrases.filter((phrase) => !text.includes(phrase.toLowerCase()));
   if (missing.length) fail(`Bounty scope changed; missing approved requirement(s): ${missing.join(", ")}.`);
   return bounty;

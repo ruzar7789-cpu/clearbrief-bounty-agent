@@ -15,7 +15,7 @@ function snapshot(overrides = {}, extra = {}) {
       budget_cents: 4000,
       delivery_window_ms: 172800000,
       version: 1,
-      description: "Compare 10 AI meeting apps.",
+      description: "Compare 10 AI meeting note-taking apps.",
       verification: "Each row links to the pricing page, states the free tier limits, and includes at least 3 integrations.",
       ...overrides
     },
