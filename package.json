@@ -20,6 +20,7 @@
     "bid:ai-prototype-status": "node src/check-ai-prototype-bid.mjs",
     "bid:scientist-plan": "node src/submit-approved-bid.mjs scientist",
     "bid:vantemio-investors": "node src/submit-approved-bid.mjs vantemio",
-    "bid:mumbai-agencies": "node src/submit-approved-bid.mjs mumbai"
+    "bid:mumbai-agencies": "node src/submit-approved-bid.mjs mumbai",
+    "bid:new-status": "node src/check-new-bids.mjs"
   }
 }
