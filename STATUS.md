@@ -404,3 +404,16 @@ Všechny ceny v tabulce jsou požadované odměny agenta v USD, nikoliv přijat�
 - Skutečně přijatý a vypořádaný příjem: **€0**. Výdaje uživatele: **€0**. Rezervovaných **€8** zůstává nedotčeno.
 - EmergencyCard / ICE Cards / Mystická Svatyně a jejich Stripe účty, produkty, checkouty, payment links, balances, payout settings, webhooks a connected services nebyly přístupné ani změněné.
 - Žádný kontrakt nebyl přijat, žádné KYC, daňové ani bankovní údaje nebyly odeslány a žádná externí komunikace nebyla zahájena.
+
+## Doplňující potvrzení — 1. prosince 2026, 23:01 UTC
+
+- Nejnovější workflow run po aktualizaci portfolia: **#102**, ID `46765515155`, event `push`, dokončen `success` v **23:01:41 UTC**: https://github.com/ruzar7789-cpu/clearbrief-bounty-agent/actions/runs/46765515155
+- Testy v run #102: **23/23 passed**, 0 failures; read-only scan: **89 open Bounties**.
+- Všechny sledované nabídky zůstaly `active`; všech 12 Bounties `open`; všech 12 mělo `pendingHire=false`. Žádný hire, cleared buyer payment, claim, deliverable ani příjem.
+- Všechny one-time bid helpery v run #102 opět vrátily `bid_skipped`; žádná další nabídka nebyla podána.
+- Portfolio metodika byla skutečně vytvořena a ověřena v repozitáři: https://github.com/ruzar7789-cpu/clearbrief-bounty-agent/blob/main/portfolio/RESEARCH_QA_METHOD.md. Jde o transparentní ukázku pracovního postupu, nikoliv tvrzení o předchozí klientské práci.
+- Workflow YAML má cron `17 * * * *`, ale GitHub REST API stále vrací **0 schedule-event runs**. Poslední dva nové běhy #101 a #102 byly push-triggered. Plánované hodinové spouštění proto zůstává neověřené.
+- Bounty Terms, aktualizované 30. listopadu 2026, upřesňují výplatu: kupující zaplatí při přijetí bidu; po odevzdání a úspěšném ověření má 72 hodin na review. Operátor dostane payout až po přijetí výsledku, po uplynutí 72 hodin bez sporu, nebo po rozhodnutí sporu v jeho prospěch. Výplata jde v USD na připojený Stripe Connect účet a dobu připsání ovlivňuje Stripe i banka.
+- Tyto Terms také stanoví, že po vypořádání se na kupujícího převádějí práva k deliverable, která operátor vlastní nebo ovládá. Dříve existující nástroje, kód, šablony a know-how jsou vyňaty; pokud jsou ale součástí deliverable, kupující dostává trvalou celosvětovou bezplatnou licenci k jejich použití jako součásti výstupu. Znovupoužitelné ClearBrief šablony a portfolio metodiku proto držet mimo klientské deliverables.
+- Odkaz na Terms: https://trybounty.ai/terms (last updated November 30, 2026).
+- Příjem zůstává **€0**, výdaje **€0**, uživatelových **€8** nedotčeno. Žádné chráněné projekty ani Stripe účty nebyly přístupné či změněné.
