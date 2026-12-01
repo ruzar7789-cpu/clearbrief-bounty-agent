@@ -136,3 +136,10 @@ jobs:
         env:
           BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
           BOUNTY_API_BASE_URL: https://api.trybounty.ai
+
+      - name: Check Gmail invoice tracking bid status (read-only)
+        if: steps.credentials.outputs.configured == 'true'
+        run: npm run bid:gmail-invoice-status
+        env:
+          BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
+          BOUNTY_API_BASE_URL: https://api.trybounty.ai
