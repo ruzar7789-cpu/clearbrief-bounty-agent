@@ -36,7 +36,7 @@ export const SPECS = {
       "vantemio",
       "10–15",
       "investor",
-      "investment thesis",
+      "thesis",
       "portfolio",
       "check size",
       "investment stage",
