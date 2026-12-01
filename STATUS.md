@@ -284,6 +284,12 @@ Vlastník výslovně schválil přesně tři níže uvedené nabídky. Všechny 
 - Buyer replies / awards / hires: 0 confirmed in this review.
 - Deliverables submitted: 0.
 - Verified settled income: €0.
-- User funds spent: €0; the user's €8 remains untouched.
+- User funds spent: €0.
 - No TinyFish credits, paid tools, ads, subscriptions, domains, hosting or model API credits used.
 - No EmergencyCard / ICE Cards / Mystická Svatyně assets, Stripe accounts, products, checkout, payout settings, webhooks or connected services were accessed or changed.
+
+
+### Updated application delegation
+- The owner has delegated routine, no-cost, non-binding applications/bids where the full terms are visible, truthful, realistically deliverable, and the platform clearly allows withdrawal/decline before funding.
+- This does not authorize accepting or signing a binding contract, clicking an irrevocable claim/hire action, KYC/tax/bank/payment submission, payout-account changes, voice/recording consent, external outreach, paid tools or services, or unpaid substantive work.
+- The existing Bounty bid helper remains exact-approval gated. This review submitted no additional offer.
