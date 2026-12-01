@@ -199,3 +199,10 @@ jobs:
         env:
           BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
           BOUNTY_API_BASE_URL: https://api.trybounty.ai
+
+      - name: Check status of the four additional active bids (read-only)
+        if: steps.credentials.outputs.configured == 'true'
+        run: npm run bid:extra-status
+        env:
+          BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
+          BOUNTY_API_BASE_URL: https://api.trybounty.ai
