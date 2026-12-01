@@ -65,7 +65,7 @@ async function main() {
     .map(item => scoreBounty(item, { minPayoutCents: config.minPayoutCents }))
     .sort((a, b) => b.score - a.score);
 
-  const top = scored.filter(item => item.eligibleForReview).slice(0, 30);
+  const top = scored.filter(item => item.eligibleForReview).slice(0, 90);
   const candidateDetails = [];
   for (const candidate of top) {
     try {
