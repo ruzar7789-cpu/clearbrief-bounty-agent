@@ -14,6 +14,8 @@
     "scan": "node src/scan-once.mjs",
     "worker": "node src/worker.mjs",
     "bid": "node src/bid.mjs",
-    "bid:status": "node src/check-bid.mjs"
+    "bid:status": "node src/check-bid.mjs",
+    "check:ai-prototype": "node src/check-ai-prototype.mjs",
+    "bid:ai-prototype": "node src/bid-ai-prototype.mjs"
   }
 }
