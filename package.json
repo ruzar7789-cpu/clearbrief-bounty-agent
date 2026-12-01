@@ -31,6 +31,7 @@
     "bid:growbook": "node src/submit-growbook-qa-bid.mjs",
     "bid:ai-insights-landing": "node src/submit-ai-insights-landing-bid.mjs",
     "bid:uk-shopify-100": "node src/submit-uk-shopify-100-bid.mjs",
-    "bid:300-company-leads": "node src/submit-300-company-leads-bid.mjs"
+    "bid:300-company-leads": "node src/submit-300-company-leads-bid.mjs",
+    "bid:extra-status": "node src/check-extra-bids.mjs"
   }
 }
