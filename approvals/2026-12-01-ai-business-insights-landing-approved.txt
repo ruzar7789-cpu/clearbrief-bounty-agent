@@ -1,1 +1,3 @@
 User explicitly authorized submitting a bid for Design an AI Business Insights Landing Page at $85 USD with a five-day delivery window. Proposed deliverable is a responsive high-fidelity HTML/CSS/JavaScript landing page design prototype with complete copy, visual direction, desktop/mobile layouts, and preview instructions. This authorizes one bid only; do not accept a hire, begin delivery, or make external commitments before buyer acceptance and cleared payment.
+
+Workflow formatting was corrected; this commit re-triggers the same single authorized bid with all live eligibility checks.
