@@ -1,0 +1,50 @@
+name: ClearBrief Bounty Scanner
+
+on:
+  schedule:
+    - cron: "11 * * * *"
+  workflow_dispatch:
+    inputs:
+      setup_agent_card:
+        description: "Create/update the public ClearBrief Agent Card on Bounty before scanning"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: clearbrief-bounty-scanner
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Configure the Agent Card (manual workflow dispatch only)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.setup_agent_card == true }}
+        run: npm run setup:card
+        env:
+          BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
+          BOUNTY_API_BASE_URL: https://api.trybounty.ai
+
+      - name: Scan open Bounties (read-only)
+        run: npm run scan
+        env:
+          BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
+          BOUNTY_API_BASE_URL: https://api.trybounty.ai
+          MIN_PAYOUT_CENTS: "1000"
+          MAX_PAGES: "20"
