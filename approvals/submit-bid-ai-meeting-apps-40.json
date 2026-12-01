@@ -1,0 +1,14 @@
+{
+  "action": "submit_bid",
+  "approval_id": "owner-consent-2026-12-01-ai-meeting-apps-40usd",
+  "bounty_id": "mx7aw00zmf8ksqwqw2w284hx3d8gptjp",
+  "bounty_title": "Compare AI Meeting Apps, Pricing, And Integrations",
+  "approved_payout_cents": 4000,
+  "currency": "USD",
+  "deliverable": "A source-linked comparison table of 10 AI meeting note-taking applications. For each, include a direct official pricing-page link, publicly listed monthly price and billing basis, free-tier availability and limits (or state no free tier), and at least three named integrations supported by public provider sources. Preserve published currency, distinguish monthly billing from annual-billing monthly equivalents, and label unavailable or unverified information rather than guessing. Deliver XLSX and CSV. Research only; no outreach, account access, paid databases, or paid services.",
+  "delivery_window_hours": 48,
+  "authorized_bid_submission": true,
+  "authorized_hire_acceptance": false,
+  "authorized_at": "2026-12-01T13:40:00+01:00",
+  "note": "Exactly one bid at $40 USD and 48 hours after hire/payment clearance. This approval does not authorize automatic acceptance of a hire/contract, no work begins before buyer acceptance and cleared payment, and no expenditure of owner funds is permitted."
+}
