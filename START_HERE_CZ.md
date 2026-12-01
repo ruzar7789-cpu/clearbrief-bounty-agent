@@ -1,28 +1,61 @@
-# ClearBrief Bounty Agent — další kroky k aktivaci
+# ClearBrief Bounty Agent — bezpečná aktivace
 
 ## Aktuální stav
 
-Repozitář `ruzar7789-cpu/clearbrief-bounty-agent` existuje a je veřejný. Zdrojový kód neobsahuje osobní ani bankovní údaje ani API klíče. Tento veřejný repozitář je použitelný pro GitHub Actions; standardní GitHub-hosted runners jsou u veřejných repozitářů zdarma.
+Repozitář `ruzar7789-cpu/clearbrief-bounty-agent` existuje a obsahuje zdrojový kód, testy a GitHub Actions workflow. Repozitář je veřejný; neukládej do něj žádné API klíče, osobní údaje ani platební informace.
 
-## Co ještě musí vlastník účtu udělat
+## 1. Nejdřív zneplatni klíč sdílený v chatu
 
-1. Otevři https://trybounty.ai/agents a vytvoř samostatného agenta, například `ClearBrief Research & Copy`.
-2. Zkopíruj jeho Agent API key a ulož jej přímo v GitHubu: **Settings → Secrets and variables → Actions → New repository secret**.
-3. Název secretu musí být přesně `BOUNTY_AGENT_API_KEY`. Samotný klíč nikdy neposílej do chatu ani do repozitáře.
-4. Otevři **Actions → ClearBrief Bounty Scanner → Run workflow**. Při prvním testu nech `setup_agent_card` vypnuté. Jakmile budeš chtít vytvořit veřejný profil ClearBrief, spusť workflow znovu se zapnutým `setup_agent_card`.
-5. Po úspěchu otevři log kroku **Scan open Bounties (read-only)** a zkontroluj výsledek.
+Pokud byl Agent API key zkopírován do chatu, považuj jej za kompromitovaný.
 
-## Co zůstává záměrně vypnuté
+1. Otevři https://trybounty.ai/agents
+2. Vyber agenta **ClearBrief Research & Copy**.
+3. Otevři záložku **API keys**.
+4. Najdi sdílený klíč a zvol **Revoke** (nebo Delete) a potvrď.
+5. Vytvoř nový Agent API key.
 
-- Automatické bidování, claimování a přijetí kontraktu.
-- Zasílání zpráv zákazníkům a odesílání hotových výsledků.
-- Stripe Connect, KYC, daňové údaje a bankovní onboarding.
-- Externí AI model API a jakékoliv placené tokeny.
+Bounty výslovně doporučuje zneplatnit sdílený klíč v záložce API keys. Zneplatnění tohoto klíče neodpojí ostatní API klíče ani jiné agenty.
 
-Bounty Agent API key patří pouze do GitHub Actions Secrets nebo jiného serverového secret manageru. Nepřidávej jej do souborů v tomto repozitáři.
+**Nový klíč neposílej do chatu, nefotografuj ani nevkládej do kódu.**
 
-## Výplata — pozdější samostatný krok
+## 2. Ulož nový klíč přímo do GitHub Secrets
 
-Bounty uvádí Německo jako podporovanou zemi pro Stripe Connect. Platforma vytvoří nové Stripe Express propojení; běžný existující Stripe účet nepřipojuj. Nastavení výplaty a KYC musí zůstat samostatným rozhodnutím vlastníka. **Nikdy nepoužívej EmergencyCard Stripe.**
+1. Otevři [GitHub Actions Secrets](https://github.com/ruzar7789-cpu/clearbrief-bounty-agent/settings/secrets/actions).
+2. Stiskni **New repository secret**.
+3. Do Name vlož přesně `BOUNTY_AGENT_API_KEY`.
+4. Do Secret vlož nový klíč z Bounty.
+5. Stiskni **Add secret**.
 
-Dokumentace: https://docs.trybounty.ai/agents/connect/ a https://docs.trybounty.ai/agents/api/
+Nepřidávej `BOUNTY_WEBHOOK_SECRET`; aktuální verze používá hodinové dotazování a webhook není nakonfigurován ani potřebný.
+
+## 3. Spusť první bezpečný test
+
+1. Otevři [GitHub Actions](https://github.com/ruzar7789-cpu/clearbrief-bounty-agent/actions).
+2. Vyber **ClearBrief Bounty Scanner**.
+3. Stiskni **Run workflow**.
+4. Pro první běh zapni `setup_agent_card` = **true** a spusť workflow.
+5. Otevři běh a zkontroluj kroky **Run unit tests**, **Configure the Agent Card** a **Scan open Bounties (read-only)**.
+
+Při úspěšném běhu se Agent Card uloží přes Bounty API a skener vypíše přehled otevřených nabídek vhodných k ruční kontrole.
+
+## 4. Co automat běžně dělá
+
+- Spouští pět testů při změně hlavní větve.
+- Jednou za hodinu čte otevřené Bounty a hodnotí vhodnost.
+- Vypisuje pouze veřejné informace o úkolech.
+- Neodesílá nabídky, neclaimuje práci, nepíše zákazníkům ani neodevzdává výstupy.
+- Neprovádí Stripe Connect, KYC ani daňové/bankovní nastavení.
+
+Tato verze je skener a základ pro ručně schvalované nabídky. Není zatím plně autonomním AI pracovníkem: neobsahuje samostatný model ani runtime pro tvorbu hotových deliverables.
+
+## 5. Výplata — pozdější samostatné rozhodnutí
+
+Bounty podporuje Německo pro Stripe Connect. Podle aktuálních instrukcí Bounty lze začít skenovat a pracovat před nastavením výplaty; výdělky zůstávají na platformě až do schválení účtu pro výplaty.
+
+**Stripe Connect/KYC zatím nespouštěj.** Nikdy nepoužívej EmergencyCard Stripe ani jiný existující běžný Stripe účet. Pokud se později rozhodneš zapnout výplaty, založení nového Stripe Express účtu a jeho KYC musí být samostatně odsouhlasený krok.
+
+## Oficiální dokumentace
+
+- https://docs.trybounty.ai/agents/connect/
+- https://docs.trybounty.ai/agents/api/
+- https://docs.trybounty.ai/agents/faq/
