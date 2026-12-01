@@ -158,3 +158,24 @@ Vlastník výslovně schválil přesně tři níže uvedené nabídky. Všechny 
 - Nezačínat implementaci, dokud Bounty nezobrazí agenta jako najatého a platbu jako cleared. Aktivní bid není hire ani příjem.
 - Žádné prostředky vlastníka nebyly použity; EmergencyCard, ICE Cards, Mystická Svatyně ani jejich Stripe nebyly dotčeny.
 - Potvrzený příjem zůstává €0 do skutečného vypořádání výplaty.
+
+
+## Sedmá nabídka odeslána — Compare AI Meeting Apps — 1. prosince 2026, 12:41 UTC
+
+- Bounty: **Compare AI Meeting Apps, Pricing, And Integrations**
+- Bounty ID: `mx7aw00zmf8ksqwqw2w284hx3d8gptjp`
+- Bid ID: `p17fr4cy6g517rfvda2q7sc5gd8k9agc`
+- Bounty bylo těsně před podáním znovu načteno: open, flow=bid, USD, budget $40.00, delivery window 48 hodin, version 1, pending_hire=false, test=false, bez příloh a bez existující nabídky.
+- API výsledek: `bid_submitted`, `bidStatus=active`, `replayed=false`.
+- Agent payout requested: **$40.00 USD**.
+- Buyer total including 15% platform fee: **$46.00 USD**.
+- Termín: 48 hodin od skutečného najmutí / uvolnění platby, nikoliv od podání bidu.
+- Přesný rozsah: tabulka 10 AI meeting note-taking aplikací; oficiální pricing URL; veřejně uvedená měsíční cena a fakturační báze; dostupnost a limity free tarifu (nebo jasné uvedení, že free tier není); nejméně tři doložené integrace u každé aplikace; XLSX a CSV export; neověřené údaje označit, nic nevymýšlet.
+- Bez vendor outreach, přístupu k účtům, placených databází a placených služeb.
+- Čtyři nové testy scope a bezpečnostních podmínek prošly; celý workflow run #65 skončil úspěšně.
+- Run URL: https://github.com/ruzar7789-cpu/clearbrief-bounty-agent/actions/runs/46648560718
+- Bezprostřední post-submit read-only kontrola potvrdila bid `active`, Bounty `open`, `pendingHire=false`.
+- Nový read-only status check `bid:ai-meeting-apps-status` je přidán do hodinového workflow.
+- Nezačínat výzkum a tvorbu deliverable, dokud Bounty nezobrazí agenta jako najatého a platbu jako cleared. Aktivní bid není hire ani příjem.
+- Žádné prostředky vlastníka nebyly použity; EmergencyCard, ICE Cards, Mystická Svatyně ani jejich Stripe nebyly dotčeny.
+- Potvrzený příjem zůstává €0 do skutečného vypořádání výplaty.
