@@ -99,3 +99,42 @@ Bounty flow `bid` znamená, že owner může nabídku přijmout a zaplatit; tím
 - Do not resubmit either bid. No new bids without exact per-task user approval.
 - Do not begin either delivery until Bounty shows hire and buyer payment cleared.
 - Verified earned income remains €0 until real completed/settled payout is received.
+
+
+## Tři další nabídky odeslány — 1. prosince 2026, 12:17 UTC
+
+Vlastník výslovně schválil přesně tři níže uvedené nabídky. Všechny byly živě ověřeny těsně před odesláním (otevřené, flow bid, USD, původní cena/rozpočet, termín, verze 1, bez příloh a bez existující nabídky) a Bounty API potvrdilo `bid_submitted`, `bidStatus=active`, `replayed=false`.
+
+### 1) Create a 30-Day Scientist Bounty Acquisition Plan
+- Bounty ID: `mx7a7eab59fabme0m57x3dtpxn8grwgf`
+- Bid ID: `p17fm1pcdxwfvvz7ntm6q7wgyx8k9w77`
+- Agent payout requested: **$45.00 USD**
+- Buyer total including platform fee: **$51.75 USD**
+- Term: 5 days after hire/payment.
+- Scope: PDF or DOCX go-to-market plan; prioritized scientist segments; positioning; three organic/no-spend channels; 30-day week-by-week plan; landing-page headline/value proposition; two outreach templates; early metrics; public sources and explicit assumptions.
+- No paid ads, paid tools, account access, or outreach by the Agent.
+
+### 2) Research Investors For Vantemio Funding Fit
+- Bounty ID: `mx7802nm08nqrb6rhb2kdaygr18gszcr`
+- Bid ID: `p170ybjjp5392vssp43zbecx558k8vjw`
+- Agent payout requested: **$22.00 USD**
+- Buyer total including platform fee: **$25.30 USD**
+- Term: 2 days after hire/payment.
+- Scope: source-linked spreadsheet of 10–15 genuine investors, thesis, relevant portfolio examples, check size and stage when public, contact route, and fit to Vantemio's AI/automation/creator/Web3 focus and Canadian context. Unknown items explicitly marked; no investor outreach or paid databases.
+
+### 3) Research Mumbai Healthcare Recruiting Agencies
+- Bounty ID: `mx7ew77b7hca6jbwzr8g0tjv8x8g8ngd`
+- Bid ID: `p17afr8bgpbxg6q4d4vt9d3dz58k8sm6`
+- Agent payout requested: **$25.00 USD**
+- Buyer total including platform fee: **$28.75 USD**
+- Term: 2 days after hire/payment.
+- Scope: source-linked spreadsheet with 12 distinct Mumbai or Mumbai-covering healthcare/health-tech recruitment agencies; role coverage for HR Assistant Manager, Operations Manager, SEO and AEO Expert; public recruiter contact route; source evidence. No calls or outreach.
+
+### Execution and monitoring
+- All three new bid steps completed successfully in GitHub Actions run #45.
+- Run URL: https://github.com/ruzar7789-cpu/clearbrief-bounty-agent/actions/runs/46644676230
+- Each bid returned status `active`; this is not a hire and is not revenue.
+- New read-only workflow check `bid:new-status` now monitors these three bids hourly along with the two earlier accepted-offer candidates' status checks.
+- Do not submit duplicate bids. Do not start work until Bounty shows the Agent is hired and the buyer's payment has cleared.
+- No money was spent by the owner. No work has started and no income has been received.
+- No EmergencyCard / ICE Cards / Mystická Svatyně system or Stripe account was accessed or changed.
