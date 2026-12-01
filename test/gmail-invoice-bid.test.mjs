@@ -42,7 +42,7 @@ test("rejects closed, claim-flow, pending-hire, and test Bounties", () => {
 
 test("rejects changed scope and unexpected attachments", () => {
   assert.throws(() => validateBounty(snapshot({ description: "different job", verification: "different criteria" })), /scope changed/);
-  assert.throws(() => validateBounty(snapshot(), { attachments: [{ filename: "new-brief.pdf" }] }), /attachments/);
+  assert.throws(() => validateBounty(snapshot({}, { attachments: [{ filename: "new-brief.pdf" }] })), /attachments/);
 });
 
 test("rejects Bounty ID or title changes", () => {
