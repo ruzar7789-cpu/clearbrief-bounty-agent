@@ -95,6 +95,13 @@ jobs:
           BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
           BOUNTY_API_BASE_URL: https://api.trybounty.ai
 
+      - name: Submit one-time approved UK Shopify merchant research bid
+        if: steps.credentials.outputs.configured == 'true'
+        run: npm run bid:uk-shopify-100
+        env:
+          BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
+          BOUNTY_API_BASE_URL: https://api.trybounty.ai
+
       - name: Submit one-time approved AI Business Insights landing page bid
         if: steps.credentials.outputs.configured == 'true'
         run: npm run bid:ai-insights-landing
