@@ -1,0 +1,16 @@
+{
+  "name": "clearbrief-bounty-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A no-database, approval-gated Bounty agent scanner and manual bid helper.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "doctor": "node src/doctor.mjs",
+    "setup:card": "node src/setup-card.mjs",
+    "scan": "node src/scan-once.mjs",
+    "worker": "node src/worker.mjs",
+    "bid": "node src/bid.mjs"
+  }
+}
