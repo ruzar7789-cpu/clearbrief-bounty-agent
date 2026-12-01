@@ -143,3 +143,17 @@ jobs:
         env:
           BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
           BOUNTY_API_BASE_URL: https://api.trybounty.ai
+
+      - name: Submit one-time approved AI meeting apps comparison bid
+        if: steps.credentials.outputs.configured == 'true'
+        run: npm run bid:ai-meeting-apps
+        env:
+          BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
+          BOUNTY_API_BASE_URL: https://api.trybounty.ai
+
+      - name: Check AI meeting apps comparison bid status (read-only)
+        if: steps.credentials.outputs.configured == 'true'
+        run: npm run bid:ai-meeting-apps-status
+        env:
+          BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
+          BOUNTY_API_BASE_URL: https://api.trybounty.ai

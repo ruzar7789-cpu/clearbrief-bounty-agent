@@ -23,6 +23,8 @@
     "bid:mumbai-agencies": "node src/submit-approved-bid.mjs mumbai",
     "bid:new-status": "node src/check-new-bids.mjs",
     "bid:gmail-invoice": "node src/submit-gmail-invoice-bid.mjs",
-    "bid:gmail-invoice-status": "node src/check-gmail-invoice-bid.mjs"
+    "bid:gmail-invoice-status": "node src/check-gmail-invoice-bid.mjs",
+    "bid:ai-meeting-apps": "node src/submit-ai-meeting-apps-bid.mjs",
+    "bid:ai-meeting-apps-status": "node src/check-ai-meeting-apps-bid.mjs"
   }
 }
