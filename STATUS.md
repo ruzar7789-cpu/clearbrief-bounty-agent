@@ -293,3 +293,22 @@ Vlastník výslovně schválil přesně tři níže uvedené nabídky. Všechny 
 - The owner has delegated routine, no-cost, non-binding applications/bids where the full terms are visible, truthful, realistically deliverable, and the platform clearly allows withdrawal/decline before funding.
 - This does not authorize accepting or signing a binding contract, clicking an irrevocable claim/hire action, KYC/tax/bank/payment submission, payout-account changes, voice/recording consent, external outreach, paid tools or services, or unpaid substantive work.
 - The existing Bounty bid helper remains exact-approval gated. This review submitted no additional offer.
+
+## Provozní kontrola — 1. prosince 2026, 17:14 UTC
+
+- Poslední ověřený běh #94 (`46674122244`) skončil success v 15:02:09 UTC (16:02:09 Europe/Berlin). Log obsahuje 12 samostatných status kontrol: všech 12 bidů active, všech 12 Bounties open, pendingHire=false. Žádné hire ani cleared buyer payment.
+- Všechny jednorázové bid helper kroky v běhu #94 vrátily bid_skipped; žádná nová nabídka nebyla odeslána.
+- GitHub REST API v 17:14 UTC vrátilo nula běhů s eventem schedule. Workflow soubor sice obsahuje cron `11 * * * *`, ale hodinové plánované spouštění není potvrzené; poslední běhy byly push-triggered.
+- Gmail kontrola v 17:14 UTC našla pouze dvě automatická GitHub Actions failure notifications, žádnou odpověď zákazníka ani podpory.
+- Soukromý stav AgentExchange žádostí nebylo možné znovu ověřit bez placené browser automation; TinyFish nebyl použit.
+- Jobbi report v 13:00 UTC uváděl 655 gigů, ale Jobbi je pouze index, nikoliv plátce. Board payout rails: 74 % Stripe, 18 % x402, 3 % USDC/Base; zbytek jiné/neurčené. Nejde o garanci výplaty.
+- YPAI Germany Data Annotator je veřejně otevřený s typickou sazbou €10–21/h, ale jde o osobní lidskou anotaci, nikoliv AI-autonomní práci. Revolut acceptance není potvrzena.
+- V této kontrole nebyla podána žádná nová nabídka.
+
+## Kumulativní stav k 17:14 UTC
+
+- Aktivní nabídky: 12. Potvrzené hire: 0. Cleared buyer payments: 0. Odevzdané placené deliverables: 0.
+- Skutečně přijatý příjem: €0. Výdaje: €0. Uživatelových €8 zůstává nedotčeno.
+- EmergencyCard / ICE Cards / Mystická Svatyně a jejich platební systémy nebyly přístupné ani změněné.
+- Práce na jakékoliv Bounty začne až po potvrzení najmutí agenta a cleared buyer payment.
+- Další dvouhodinová kontrola je plánována na 20:00 Europe/Berlin.
