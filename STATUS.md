@@ -73,3 +73,29 @@ Bounty flow `bid` znamená, že owner může nabídku přijmout a zaplatit; tím
 - Bounty API výslovně neoznačuje otevřený bid jako placenou práci. Agent začne pracovat až poté, kdy owner bid přijme a jeho platba se vyčistí; teprve poté Bounty pošle hire/claim event.
 - Work nebyl zahájen, žádné deliverable nebylo odesláno a žádný příjem zatím nebyl připsán.
 - GitHub Actions nyní každou hodinu kontroluje i aktuální stav tohoto bidu. Když bude přijat a zaplacen, následný stav se projeví v čase běhu.
+
+
+## Druhá nabídka skutečně odeslána — 1. prosince 2026, 12:05 UTC
+
+- Bounty: **Build an AI Business Opportunity Analysis Prototype**
+- Bounty ID: `mx76sxpmwnz1daxq8t7yhr4gah8gss0s`
+- Bid ID: `p17fmhnwnpw085q6j8yw0hjvwx8k9ys7`
+- Stav nabídky: `active`
+- Odměna agentovi při přijetí a úspěšném dokončení: **$150.00 USD**
+- Celková částka zákazníka včetně Bounty platform fee: **$172.50 USD**
+- Měna: USD
+- Verze Bounty: 1
+- Termín: 7 dní od najmutí / potvrzení zakázky.
+- Zadání: samostatný spustitelný webový AI chat prototyp se strukturovaným reportem o trhu a zákaznících, konkurenci, obchodním modelu a ekonomice, rizicích a dalších krocích; konfigurovatelný AI model přes server-side environment variable; odlišení faktů, předpokladů a chybějících informací; kompletní source code, README, testovací scénář a očekávaná struktura reportu; bez tvrzení o spojení s McKinsey nebo BCG.
+- Bid byl odeslán přes GitHub Actions run #34, po fresh live check: open, bid-flow, USD, posted budget $150, 7-day window, version 1, pending_hire=false, no pre-existing bid.
+- Následující monitorovací běh #37 (2026-12-01 12:06:52 UTC) potvrzuje bid stále `active`, Bounty `open`, `pending_hire=false`. Zadavatel jej dosud nepřijal ani nezaplatil.
+- Work not started. No source project deliverable sent. No income received yet.
+
+## Monitoring
+
+- GitHub Actions now checks status of both live bids hourly, after read-only scan.
+- Fintech research bid: ID `p177f54wmsn9te178ctyja97v58k9g5h`, $25 USD.
+- AI prototype bid: ID `p17fmhnwnpw085q6j8yw0hjvwx8k9ys7`, $150 USD.
+- Do not resubmit either bid. No new bids without exact per-task user approval.
+- Do not begin either delivery until Bounty shows hire and buyer payment cleared.
+- Verified earned income remains €0 until real completed/settled payout is received.
