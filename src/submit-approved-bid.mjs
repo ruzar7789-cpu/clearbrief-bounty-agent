@@ -1,5 +1,7 @@
 import { BountyApi, BountyApiError } from "./bounty-api.mjs";
 import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 
 export const APPROVAL_COMMIT_MESSAGE =
   "APPROVED BIDS: Scientist plan $45; Vantemio investors $22; Mumbai agencies $25";
@@ -158,7 +160,7 @@ export async function submitApprovedBid(name) {
   }, null, 2));
 }
 
-const invokedPath = process.argv[1] ? new URL(`file://${process.argv[1]}`).href : "";
+const invokedPath = process.argv[1] ? pathToFileURL(resolve(process.argv[1])).href : "";
 if (import.meta.url === invokedPath) {
   const name = process.argv[2];
   submitApprovedBid(name).catch((error) => {
