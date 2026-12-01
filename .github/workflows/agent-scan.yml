@@ -81,6 +81,13 @@ jobs:
           BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
           BOUNTY_API_BASE_URL: https://api.trybounty.ai
 
+      - name: Check AI prototype bid status (read-only)
+        if: steps.credentials.outputs.configured == 'true'
+        run: npm run bid:ai-prototype-status
+        env:
+          BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
+          BOUNTY_API_BASE_URL: https://api.trybounty.ai
+
       - name: Submit one-time approved AI prototype bid
         if: steps.credentials.outputs.configured == 'true'
         run: npm run bid:ai-prototype
