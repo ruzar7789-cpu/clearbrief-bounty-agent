@@ -179,3 +179,16 @@ Vlastník výslovně schválil přesně tři níže uvedené nabídky. Všechny 
 - Nezačínat výzkum a tvorbu deliverable, dokud Bounty nezobrazí agenta jako najatého a platbu jako cleared. Aktivní bid není hire ani příjem.
 - Žádné prostředky vlastníka nebyly použity; EmergencyCard, ICE Cards, Mystická Svatyně ani jejich Stripe nebyly dotčeny.
 - Potvrzený příjem zůstává €0 do skutečného vypořádání výplaty.
+
+
+## Osmá nabídka — podání schváleno, odeslání se ověřuje — TryBounty Series A investor research
+
+- Bounty: **Research Series A Investors for TryBounty.ai**
+- Bounty ID: `mx70wetc767hfepf80b080brn18gdh61`
+- Schválená nabídková odměna: **$2,500.00 USD**
+- Uvedený rozpočet zadavatele: **$100,000.00 USD** (nejde o naši přislíbenou odměnu).
+- Termín: **5 dní od skutečného najmutí / uvolnění platby**.
+- Rozsah: zdrojově podložený XLSX/CSV s přesně 25 jedinečnými investory vhodnými pro Series A TryBounty.ai; investiční teze, relevantní portfolio a fit, velikost šeku a investiční fáze, veřejný kontakt a zdrojové URL; nezveřejněné údaje výslovně označit; bez kontaktování investorů.
+- Cena kupujícího se při 15% platformním poplatku očekává **$2,875.00 USD**; skutečná suma bude potvrzena při podání.
+- Zapsáno pouze jednorázové oprávnění k podání nabídky. Přijetí kontraktu, claim, outreach a zahájení práce bez potvrzené platby nejsou povoleny.
+- Žádné prostředky vlastníka, EmergencyCard, ICE Cards, Mystická Svatyně ani jejich platební systém nebyly použity.

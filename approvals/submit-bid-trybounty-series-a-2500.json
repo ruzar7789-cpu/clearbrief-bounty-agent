@@ -1,0 +1,15 @@
+{
+  "action": "submit_bid",
+  "approval_id": "owner-consent-2026-12-01-trybounty-series-a-2500usd",
+  "bounty_id": "mx70wetc767hfepf80b080brn18gdh61",
+  "bounty_title": "Research Series A Investors for TryBounty.ai",
+  "approved_payout_cents": 250000,
+  "currency": "USD",
+  "bounty_posted_budget_cents": 10000000,
+  "deliverable": "One XLSX or CSV with exactly 25 distinct investors worldwide with credible fit for TryBounty.ai's Series A raise. Include firm, relevant publicly identifiable partner, investment thesis, relevant portfolio companies with fit note, check-size range, stages invested, public contact route, and supporting source URLs. Explicitly label undisclosed/unavailable details rather than guessing. Research only; no investor outreach.",
+  "delivery_window_days": 5,
+  "authorized_bid_submission": true,
+  "authorized_hire_acceptance": false,
+  "authorized_at": "2026-12-01T13:46:00+01:00",
+  "note": "Exactly one bid at $2,500 USD. Buyer platform fee is estimated at 15%, so expected buyer total is $2,875 USD if the platform applies the same fee. This approval does not authorize contract acceptance, messaging, contacting investors, starting work before hire/payment clearance, or spending owner funds."
+}

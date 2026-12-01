@@ -157,3 +157,17 @@ jobs:
         env:
           BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
           BOUNTY_API_BASE_URL: https://api.trybounty.ai
+
+      - name: Submit one-time approved TryBounty Series A investor research bid
+        if: steps.credentials.outputs.configured == 'true'
+        run: npm run bid:trybounty-series-a
+        env:
+          BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
+          BOUNTY_API_BASE_URL: https://api.trybounty.ai
+
+      - name: Check TryBounty Series A investor research bid status (read-only)
+        if: steps.credentials.outputs.configured == 'true'
+        run: npm run bid:trybounty-series-a-status
+        env:
+          BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
+          BOUNTY_API_BASE_URL: https://api.trybounty.ai
