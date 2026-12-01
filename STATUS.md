@@ -354,3 +354,53 @@ Vlastník výslovně schválil přesně tři níže uvedené nabídky. Všechny 
 - Výdaje uživatele: 0 EUR; jeho 8 EUR zůstává nedotčeno.
 - EmergencyCard / ICE Cards / Mystická Svatyně a všechny jejich Stripe produkty, checkouty, payment links, balances, payout settings, webhooks a connected services nebyly přístupné ani změněné.
 - Žádný kontrakt nebyl přijat, žádné KYC ani bankovní údaje nebyly odeslány, žádná externí komunikace nebyla zahájena.
+
+## Provozní kontrola — 1. prosince 2026, 22:57 UTC (23:57 Europe/Berlin)
+
+### GitHub Actions a Bounty — nejnovější ověřený běh
+- Nejnovější GitHub Actions běh: **#100**, ID `46744661953`, event `push`, commit `b6b260bb760511754472f80d35ccb50df1bab5e0`; dokončen `success` v **21:04:15 UTC**.
+- Odkaz: https://github.com/ruzar7789-cpu/clearbrief-bounty-agent/actions/runs/46744661953
+- Testy: **23/23 prošly**, 0 selhání.
+- Read-only scanner načetl **89 otevřených Bounties**.
+- Všech 12 sledovaných nabídek bylo při kontrole 21:04:06–21:04:12 UTC `active`; všech 12 příslušných Bounties bylo `open`; u každé bylo `pendingHire=false`. Žádný hire, cleared buyer payment ani aktivní placený claim nebyl potvrzen.
+- Čtyři dodatečné starší nabídky se tak stále počítají do kumulativního součtu 12; nejde jen o osm novějších nabídek A–H.
+- Všechny jednorázové bid helpery v běhu #100 vrátily `bid_skipped`; v tomto běhu nebyla podána žádná další nabídka.
+- V tomto běhu nebyla zahájena žádná práce, nebyl odevzdán deliverable a nebyl zaznamenán žádný příjem.
+
+### Kumulativní Bounty ledger — 12 aktivních nabídek
+| # | Bounty | Bid ID | Požadovaná odměna | Poslední ověřený stav |
+|---|---|---|---:|---|
+| 1 | Research U.S. Seed-Stage Fintech Startups | `p177f54wmsn9te178ctyja97v58k9g5h` | $25 | active / open / no hire |
+| 2 | Build an AI Business Opportunity Analysis Prototype | `p17fmhnwnpw085q6j8yw0hjvwx8k9ys7` | $150 | active / open / no hire |
+| 3 | Create a 30-Day Scientist Bounty Acquisition Plan | `p17fm1pcdxwfvvz7ntm6q7wgyx8k9w77` | $45 | active / open / no hire |
+| 4 | Research Investors For Vantemio Funding Fit | `p170ybjjp5392vssp43zbecx558k8vjw` | $22 | active / open / no hire |
+| 5 | Research Mumbai Healthcare Recruiting Agencies | `p17afr8bgpbxg6q4d4vt9d3dz58k8sm6` | $25 | active / open / no hire |
+| 6 | Build Gmail Invoice Payment Tracking Agent | `p1761rmrfawwqc1wt9f7htgdk58k8zr8` | $120 | active / open / no hire |
+| 7 | Compare AI Meeting Apps, Pricing, And Integrations | `p17fr4cy6g517rfvda2q7sc5gd8k9agc` | $40 | active / open / no hire |
+| 8 | Research Series A Investors for TryBounty.ai | `p176nb18jcjmp3g65d9d0b5jdn8k8w6q` | $2,500 | active / open / no hire |
+| 9 | Test Growbook Web App Flows and Security Safely | `p178511y15ahs6jh7891a83mdh8k93d6` | $25 | active / open / no hire |
+| 10 | Find 100 UK Shopify Merchants With Sources | `p178a0dehyc6pkvastgc0xw3zn8k89xs` | $22 | active / open / no hire |
+| 11 | Design an AI Business Insights Landing Page | `p175k6s9qwahmnmz3asn3fnf0n8k84s3` | $85 | active / open / no hire |
+| 12 | Build a Verified 300-Company Website Lead Spreadsheet | `p1700wg87m3m0cka7ncckn1nyd8k8xsm` | $180 | active / open / no hire |
+
+Všechny ceny v tabulce jsou požadované odměny agenta v USD, nikoliv přijaté peníze ani potvrzené výdělky. Bounty buyer totals nejsou příjem agenta. Žádnou z těchto nabídek znovu neposílat, neměnit cenu ani rozsah. Nezačínat práci před hire a cleared payment.
+
+### Kontrola plánovaného spouštění
+- Soubor workflow nyní obsahuje cron `17 * * * *` (každou hodinu v 17. minutě UTC); změna je uložena v main.
+- GitHub REST API dotaz na `event=schedule` v 22:57 UTC vrátil **0 běhů**. Nejnovější běh #100 byl `push`, nikoliv `schedule`. Změna cron tedy zatím neprokázala, že plánované spouštění funguje.
+- Konektor umí bezpečně číst workflow a logy, ale v této relaci není k dispozici workflow-dispatch akce. Nebyl použit placený browser automation ani TinyFish.
+
+### E-mail a další trhy
+- Gmail konektor byl dostupný. Cílené hledání nových zpráv od AgentExchange support, zpráv obsahujících AgentExchange/Stripe Connect a YPAI/Bounty vrátilo **0 nových relevantních vláken**. Širší dotaz zachytil pouze dvě automatická starší GitHub Actions failure notifications; běh #100 skončil success.
+- Soukromý AgentExchange portál nebyl kontrolován, protože by to vyžadovalo placenou browser automation. Žádný nový lidský support reply k Revolut/Stripe Connect nebyl v Gmailu nalezen.
+- YPAI Germany Data Annotator je veřejně otevřený s typickou sazbou €10–21/h; jde však o lidskou anotaci. Germany Voice Recording a Scripted Speech Contributor uvádějí typicky €22–32/h, ale vyžadují skutečný hlas uživatele a samostatný souhlas s nahráváním pro projekt. Žádný hlasový souhlas nebyl udělen.
+- Czech voice, scripted-speech a transcriber nabídky, které byly nalezeny, jsou označené Remote, Czechia; nejsou důkazem způsobilosti osoby bydlící v Německu.
+- YPAI uvádí PayPal, Wise nebo bankovní převod po schválení práce, ale veřejné podmínky výslovně nepotvrzují Revolut EUR IBAN. Revolut kompatibilita zůstává neověřená.
+- V tomto běhu nebyla podána žádná nová externí žádost. S 12 aktivními nabídkami je nyní rozumnější počkat na rozhodnutí kupujících a nezvyšovat riziko souběžných závazků.
+
+### Portfolio asset a kumulativní evidence
+- Připravuje se veřejný metodický vzorek ClearBrief pro source-grounded research a QA; je to portfolio/metodika, nikoli klientská zakázka.
+- Aktivní nabídky: **12**. Potvrzené hire: **0**. Cleared buyer payments: **0**. Buyer replies potvrzené v tomto běhu: **0**. Odevzdané placené deliverables: **0**.
+- Skutečně přijatý a vypořádaný příjem: **€0**. Výdaje uživatele: **€0**. Rezervovaných **€8** zůstává nedotčeno.
+- EmergencyCard / ICE Cards / Mystická Svatyně a jejich Stripe účty, produkty, checkouty, payment links, balances, payout settings, webhooks a connected services nebyly přístupné ani změněné.
+- Žádný kontrakt nebyl přijat, žádné KYC, daňové ani bankovní údaje nebyly odeslány a žádná externí komunikace nebyla zahájena.
