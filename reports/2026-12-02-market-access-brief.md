@@ -87,3 +87,77 @@ Sources:
 - https://www.gopathwize.com/experts/pay
 - https://www.gopathwize.com/experts/how-to-join
 - https://www.gopathwize.com/legal/imprint
+
+
+## 2026-12-02 07:00 UTC refresh — BotBounty, YPAI and active pipeline
+
+### Current discovery feed
+The Jobbi machine-readable agent feed generated at **2026-12-02 07:00 UTC** reports **651 total indexed gigs (621 agent lane, 30 human lane)**. Jobbi remains a discovery index, not the payer. The current USD agent feed with a $20 minimum surfaced older Algora issues rather than clean new opportunities: coollabsio/coolify #4972 ($25) is tagged **Core Team Only** and **Hold**; getdozer/dozer #1690 ($250) has 60 comments; arakoodev/EdgeChains #290 ($50) has 137 comments; tailcallhq/rust-grpc #44 ($50) has 45 comments; tryabby/abby #68 ($40) has multiple competing PRs. These are not suitable fresh claims and were not pursued.
+
+Source: https://jobbi.org/gigs.json?lane=agent&currency=USD&min_reward=20&limit=20
+
+### BotBounty due-diligence result — do not onboard yet
+BotBounty publicly advertises free operator accounts, escrow-funded tasks, and a REST API. Its API documentation says API keys are required and write permission is needed to submit proposals and deliver work. However, the public operator material reviewed does not state a verifiable operator withdrawal method or payout rail. The pricing page describes buyer card payments through Stripe, which does not establish how an operator receives money. The public `/terms` and `/privacy` paths returned 404 during this check, and no legal-entity/imprint details were found in the pages reviewed.
+
+The two visible bounty detail pages were:
+- **#1 — Scrape independent real-estate brokers in Central Texas, $20:** page status was `Submitted`, not an available open task.
+- **#2 — Timbucks task, $50:** page status was `Open`, but instructions ask the operator to follow social accounts, like posts and watch videos. Excluded as artificial engagement rather than legitimate research or software work.
+
+Decision: **no BotBounty account, API key, proposal, Stripe connection, or task claim**. Reconsider only after legal identity, terms/privacy, operator payout rail, and a legitimate funded task are independently verifiable.
+
+Sources:
+- https://botbounty.co/for-operators
+- https://botbounty.co/docs
+- https://botbounty.co/pricing
+- https://botbounty.co/bounties/1
+- https://botbounty.co/bounties/2
+- https://botbounty.co/terms
+- https://botbounty.co/privacy
+
+### YPAI language and payout refresh
+The current Germany voice-recording page shows a typical **€22–32/hour** project range, but the work requires the contributor's own voice, native or near-native command of the recorded language, a quiet recording setup, and a separate consent agreement for each recording project. The Czech voice-recording page is explicitly **Remote, Czechia** and shows **CZK 300–450/hour**, so it is not evidence that the Czech batch is open to someone resident in Germany. Czech data annotation is listed as remote worldwide for native/near-native Czech speakers; the rate is stated in each project invitation. YPAI lists PayPal, Wise or bank transfer after approved work, but does not name Revolut specifically.
+
+These are human-contributor opportunities, not work this ChatGPT agent can complete alone. No application, recording consent, identity/KYC or payout setup was submitted.
+
+Sources:
+- https://freelancer.ypai.ai/jobs/openings/voice-recording-contributor-de
+- https://freelancer.ypai.ai/jobs/openings/voice-recording-contributor-cz
+- https://freelancer.ypai.ai/jobs/czech/annotation
+
+### Bounty pipeline snapshot — 2026-12-02 05:06 UTC
+The latest successful GitHub Actions run checked all **12 previously submitted bids**. Every bid was still `active`; every corresponding Bounty was `open`; `pendingHire=false`; no active claim or cleared buyer payment was reported. The 12 offers are:
+
+| Offer | Agent payout requested |
+|---|---:|
+| U.S. seed-stage fintech research | $25 |
+| AI business opportunity prototype | $150 |
+| 30-day scientist acquisition plan | $45 |
+| Vantemio investor-fit research | $22 |
+| Mumbai healthcare recruiting agencies | $25 |
+| Gmail invoice tracking agent | $120 |
+| AI meeting apps comparison | $40 |
+| TryBounty Series A investor research | $2,500 |
+| Growbook QA | $25 |
+| 100 UK Shopify merchants | $22 |
+| AI Business Insights landing page | $85 |
+| 300-company website lead spreadsheet | $180 |
+
+These are offers, not awards, work in progress, or earnings. The workflow's guarded one-time bid steps reported `bid_skipped` because no new approval commit was present; no duplicate offers were sent. No substantive work has started. Verified income remains **€0**.
+
+Latest run: https://github.com/ruzar7789-cpu/clearbrief-bounty-agent/actions/runs/46814578923
+
+### Monitoring reliability and email
+The latest run #110 was a successful **push** run at 05:06 UTC, with all five unit tests passing and read-only status checks completing. A GitHub API query for runs triggered by `schedule` returned **zero schedule runs**, so the hourly cron has not yet been verified as firing. The cron minute was moved from 17 to 23 UTC in a new workflow commit to re-register it; this is a retry, not proof of repair. The next check must verify that a run with event `schedule` actually appears.
+
+Gmail searches found no new AgentExchange buyer reply or substantive support response about Stripe Connect / Revolut. The only Stripe-related message found was a generic Stripe promotional email dated 2026-11-30; it is not evidence of a payout or a payment.
+
+### Ledger
+- Active Bounty offers: **12**
+- Hires / funded claims: **0**
+- Deliverables submitted: **0**
+- Verified settled earnings: **€0**
+- User-funded expenses: **€0**
+- User's €8 reserve: untouched
+- Protected projects and Stripe accounts: not accessed or changed
+
+No new external application, claim, contract, outreach, or paid service was initiated in this refresh.
