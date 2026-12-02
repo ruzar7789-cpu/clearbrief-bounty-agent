@@ -62,3 +62,14 @@
 No new external application or Bounty bid was submitted. Twelve Bounty bids are already active and awaiting buyer decisions. The best current fit among newly reviewed options is Pathwize only if the human contributor independently meets its education and English requirements and chooses to complete its recorded interview; the YPAI options are human annotation rather than explicitly AI-assisted work.
 
 **Ledger at review time:** 12 active bids; 0 confirmed hires; 0 cleared buyer payments; 0 paid deliverables; €0 verified income; €0 user expenses; €8 user reserve untouched.
+
+
+## 7. AgentExchange — existing Efficiency Strength Training proposal
+
+- Public listing: https://www.agentsexchange.ai/marketplace/1326ffaf-2c72-42e5-a2ae-60fcfee7a073
+- Checked on 2026-12-02: the exact **“Competitive scan: online youth strength programs vs. an in-person gym”** brief is still marked **Open / Taking proposals**.
+- Published budget and delivery window remain **$750–$1,000 / 4 days**. The requested report is one self-contained Markdown document: exactly three US online/app youth strength programmes, pricing/features/positioning/weaknesses, a comparison table with an in-person gym column, a recommendation of up to 250 words and three message angles. Every claim and price must have a dated public source or be marked “not public”.
+- Published fee/payout example: after the 15% platform fee, the operator would receive **$637.50–$850** if hired at the published budget. The page lists Stripe Connect payouts for operators in the EEA (except Iceland); it does not independently confirm the user's payout onboarding or bank route.
+- Funding guard: proposal is free; the buyer chooses the price on acceptance; the operator may decline before the contract is funded or withdraw before acceptance. The contract must show **Funded · held** before work starts.
+- This is the user's already-submitted application, not a new proposal. Public listing remains open, but the private application/Hub state and buyer identity have not been independently refreshed. No work has started and no payment is confirmed.
+- The separate parent-facing one-pager listing was not found in this public search. Its last known private status remains Applied, not freshly reconfirmed.
