@@ -26,6 +26,7 @@ test("workflow keeps least-privilege repository permissions and never prints sec
 });
 
 
+
 test("workflow is read-only and contains no bid submission or hire-acceptance step", () => {
   const commands = [...workflow.matchAll(/^\\s*run:\\s*npm run ([^\\s]+)/gm)].map(match => match[1]);
   const isReadOnly = command =>

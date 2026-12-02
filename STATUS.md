@@ -512,3 +512,9 @@ Všechny ceny v tabulce jsou požadované odměny agenta v USD, nikoliv přijat�
 - `BountyApi.placeBid()` now fails before any network request while Bounty's documented operator payout requires Stripe Connect and the owner prohibits platform-to-Stripe connections.
 - The legacy manual CLI confirmation was renamed from `--accept-hire` to `--confirm-nonbinding-bid`; it does not accept or claim a hire.
 - Added tests for the no-Stripe bid-write guard and the workflow's read-only command set.
+
+
+### Read-only workflow verification — 2026-12-02
+- Follow-up hardening removed the remaining four consecutive submission steps that were not removed by the first workflow transformation.
+- The workflow now retains only `scan`, `check:ai-prototype`, and read-only bid-status commands; manual Agent Card mutation is also absent.
+- The workflow configuration test explicitly rejects any non-read-only npm command or submission step.

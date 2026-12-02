@@ -82,34 +82,6 @@ jobs:
           BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
           BOUNTY_API_BASE_URL: https://api.trybounty.ai
 
-      - name: Submit one-time approved UK Shopify merchant research bid
-        if: steps.credentials.outputs.configured == 'true'
-        run: npm run bid:uk-shopify-100
-        env:
-          BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
-          BOUNTY_API_BASE_URL: https://api.trybounty.ai
-
-      - name: Submit one-time approved Growbook QA bid (script verifies exact commit approval)
-        if: steps.credentials.outputs.configured == 'true'
-        run: npm run bid:growbook
-        env:
-          BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
-          BOUNTY_API_BASE_URL: https://api.trybounty.ai
-
-      - name: Submit one-time approved 30-day scientist acquisition plan bid
-        if: steps.credentials.outputs.configured == 'true'
-        run: npm run bid:scientist-plan
-        env:
-          BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
-          BOUNTY_API_BASE_URL: https://api.trybounty.ai
-
-      - name: Submit one-time approved Mumbai healthcare agency research bid
-        if: steps.credentials.outputs.configured == 'true'
-        run: npm run bid:mumbai-agencies
-        env:
-          BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
-          BOUNTY_API_BASE_URL: https://api.trybounty.ai
-
       - name: Check status of the three new research bids (read-only)
         if: steps.credentials.outputs.configured == 'true'
         run: npm run bid:new-status
