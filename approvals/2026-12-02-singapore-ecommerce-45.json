@@ -1,0 +1,17 @@
+{
+  "action": "submit_bid",
+  "approval_id": "owner-consent-2026-12-02-singapore-ecommerce-45usd",
+  "bounty_id": "mx76cjf7d9qqscbw9an1ct84dn8h2mzp",
+  "bounty_title": "Research Singapore Ecommerce Brands and Revenue Estimates",
+  "approved_payout_cents": 4500,
+  "currency": "USD",
+  "bounty_posted_budget_cents": 4500,
+  "deliverable": "A source-linked CSV or XLSX containing exactly 100 Singapore ecommerce brands in the USD 1M–25M estimated annual revenue range, with company name, official website, category, estimated annual revenue, revenue year/period, estimate labels and sources supporting company presence and revenue. No outreach or paid services.",
+  "delivery_window_days": 5,
+  "authorized_bid_submission": true,
+  "authorized_hire_acceptance": false,
+  "authorized_work_before_hire_and_payment_clearance": false,
+  "authorized_spending_from_owner_funds": false,
+  "authorized_at": "2026-12-02",
+  "note": "Specific bid only. This is a non-binding application; the buyer must accept and fund it. No duplicate bid, no acceptance of a hire/claim, no paid tools, no owner-fund spending, and no work until hire and buyer payment are confirmed."
+}
