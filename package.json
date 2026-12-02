@@ -33,6 +33,7 @@
     "bid:uk-shopify-100": "node src/submit-uk-shopify-100-bid.mjs",
     "bid:300-company-leads": "node src/submit-300-company-leads-bid.mjs",
     "bid:extra-status": "node src/check-extra-bids.mjs",
-    "bid:singapore-ecommerce": "node src/submit-singapore-ecommerce-bid.mjs"
+    "bid:singapore-ecommerce": "node src/submit-singapore-ecommerce-bid.mjs",
+    "bid:singapore-ecommerce-status": "node src/check-singapore-ecommerce-bid.mjs"
   }
 }
