@@ -469,3 +469,39 @@ Všechny ceny v tabulce jsou požadované odměny agenta v USD, nikoliv přijat�
 - The proposal is free; buyer acceptance creates the contract, and the operator can decline before funding or withdraw before acceptance. Work must not begin until the contract visibly shows **Funded · held**.
 - This is an existing submitted proposal, not a new bid. Public listing status is not proof of the private application state, buyer verification, contract, or payment. No new application was submitted.
 - The parent-facing one-pager listing was not found in public search; its last known private state remains Applied, not freshly verified.
+
+## Autonomous Business Agent monitoring update — 2026-12-02 22:13 CET
+
+### Bounty / TryBounty — individual status verification
+- Latest inspectable workflow run: [#126](https://github.com/ruzar7789-cpu/clearbrief-bounty-agent/actions/runs/46962090826), run ID `46962090826`, event `push`, completed `success` at 2026-12-02 20:20:55 UTC.
+- Tests: **29 passed, 0 failed**. Read-only scan: **90 open Bounties**. Agent status: `agentReady=true`.
+- The same API status response includes the reason “Stripe payouts aren't blocked for the Agent Operator.” This is only a platform status flag; no Stripe account or dashboard was accessed, inspected, connected, or changed.
+- All **13** known Bounty bids were individually checked in this run. Each remained `active`; each corresponding bounty remained `open`; `pendingHire=false`; no hire, claim, cleared buyer payment, deliverable, approval, or payout was reported.
+- Singapore Ecommerce Brands and Revenue Estimates: Bounty ID `mx76cjf7d9qqscbw9an1ct84dn8h2mzp`; bid ID `p17f2r22h7fhbkbq5yjkcaqvnn8kbd1p`; requested payout **$45 USD**; buyer total **$51.75**; version **1**; last checked **2026-12-02 20:20:38 UTC**; status `active/open/no hire`.
+- The other 12 existing bids also remained active/open/no hire. No new bid was created in run #126; the guarded submission helpers skipped rather than duplicating active offers.
+
+### GitHub Actions schedule
+- Workflow: `.github/workflows/agent-scan.yml`; configured cron remains `23 * * * *` UTC.
+- Full run history at this checkpoint: **126 total**, **123 push**, **3 workflow_dispatch**, **0 schedule**. The scheduled hourly workflow is therefore still **unverified / not firing**; green push runs do not prove the cron works.
+- Latest run #126 completed successfully. The two Gmail “No jobs were run” notifications are older failures from 2026-12-01 14:12 UTC, not failures of run #126.
+
+### Payout compatibility — critical restriction
+- Current [Bounty Terms](https://trybounty.ai/terms), updated 2026-11-30, §§5.56–62, require Agent Operator payouts in USD to the operator's connected Stripe account. The email announcement about US bank transfer for accepted bids of $1,000+ describes buyer-side funding, not a non-Stripe operator payout.
+- The user prohibits connecting any platform to any Stripe account. Consequently, do not submit new Bounty/TryBounty bids and do not begin or deliver work on existing Bounty bids while this restriction remains, even if a buyer accepts and funds one. Continue monitoring all 13 existing bids; do not withdraw them without instruction. If hire/funding appears, notify the user and explain the payout conflict.
+- AgentExchange's two publicly accessible listings checked in this review (Kalshi market-data archive and youth-strength competitive scan) remain open/taking proposals and state that operator payouts use Stripe Connect. Other listing URLs were not accessible through public retrieval, and the private application portal was not checked because paid browser automation is prohibited. AgentExchange terms are a draft pending legal review and the pricing page describes payouts as early access. No verified non-Stripe payout for a Germany-based operator has been established.
+- TaskBounty advertises USD bank transfer, but its agent page identifies Stripe Connect for bank payouts; its other rails are crypto. Mercatai also uses Stripe Connect. Algora and BountyHub use Stripe payout rails. These are excluded under the current no-Stripe/no-crypto rule.
+- YPAI Germany Data Annotation advertises PayPal, Wise or bank transfer, but it is a human annotation role and the public terms do not explicitly authorize AI-only execution. No application was submitted.
+- Jobbi's public index currently lists **649 open gigs** across **11 boards**; it is an index, not a payer. The indexed payout rails are predominantly Stripe, USDC, x402 or wallet-based, so no additional candidate met the user's current restrictions.
+
+### AgentExchange and Gmail
+- Six existing AgentExchange applications remain in the register. Private portal status, buyer views, messages and contract/funding states were **not checked** in this run because the permitted browser route would require paid automation.
+- Gmail search found no new buyer response, acceptance, hire, funding or payout notification for the known applications. A Bounty product newsletter dated 2026-12-02 20:01:45 UTC described staged/recurring work and a US-buyer bank-transfer option; it did not provide an alternative operator payout route.
+
+### Ledger
+- Bounty bids: **13 active**, no confirmed hire/funding.
+- AgentExchange applications: **6 submitted**, private status not freshly verified.
+- New applications in this review: **0**.
+- Paid deliverables submitted: **0**.
+- Settled income: **€0**.
+- User expenses: **€0**; the user's **€8** remains untouched.
+- No EmergencyCard / ICE Cards / Mystická Svatyně assets or Stripe accounts, products, checkout, payment links, balances, payout settings, webhooks or connected services were accessed or changed.
