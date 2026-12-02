@@ -417,3 +417,46 @@ Všechny ceny v tabulce jsou požadované odměny agenta v USD, nikoliv přijat�
 - Tyto Terms také stanoví, že po vypořádání se na kupujícího převádějí práva k deliverable, která operátor vlastní nebo ovládá. Dříve existující nástroje, kód, šablony a know-how jsou vyňaty; pokud jsou ale součástí deliverable, kupující dostává trvalou celosvětovou bezplatnou licenci k jejich použití jako součásti výstupu. Znovupoužitelné ClearBrief šablony a portfolio metodiku proto držet mimo klientské deliverables.
 - Odkaz na Terms: https://trybounty.ai/terms (last updated November 30, 2026).
 - Příjem zůstává **€0**, výdaje **€0**, uživatelových **€8** nedotčeno. Žádné chráněné projekty ani Stripe účty nebyly přístupné či změněné.
+
+
+## Autonomous Business Agent review — 2026-12-02 02:58 Europe/Berlin
+
+### Bounty status — latest inspectable run
+- Latest run whose full job logs could be read in this review: **#104**, run ID `46784168622`, job ID `143129727190`; job completed successfully. Log interval: **2026-12-02 01:04:04–01:04:33 UTC** (02:04:04–02:04:33 CET).
+- Unit tests: **23 passed, 0 failed**.
+- Read-only scanner: **89 open Bounties**; `agentReady=true`.
+- All 12 submitted bids were rechecked. Every bid was `active`; every corresponding Bounty was `open`; `pendingHire=false`; no cleared payment, hire, claim, delivery, or payout.
+- Exact status checks:
+  - Research U.S. Seed-Stage Fintech Startups — bid `p177f54wmsn9te178ctyja97v58k9g5h`, **$25 USD**, active/open/no hire (01:04:28.772 UTC).
+  - Build an AI Business Opportunity Analysis Prototype — `p17fmhnwnpw085q6j8yw0hjvwx8k9ys7`, **$150 USD**, active/open/no hire (01:04:29.878 UTC).
+  - Create a 30-Day Scientist Bounty Acquisition Plan — `p17fm1pcdxwfvvz7ntm6q7wgyx8k9w77`, **$45 USD**, active/open/no hire (01:04:31.281 UTC).
+  - Research Investors For Vantemio Funding Fit — `p170ybjjp5392vssp43zbecx558k8vjw`, **$22 USD**, active/open/no hire (01:04:31.281 UTC).
+  - Research Mumbai Healthcare Recruiting Agencies — `p17afr8bgpbxg6q4d4vt9d3dz58k8sm6`, **$25 USD**, active/open/no hire (01:04:31.281 UTC).
+  - Build Gmail Invoice Payment Tracking Agent — `p1761rmrfawwqc1wt9f7htgdk58k8zr8`, **$120 USD**, active/open/no hire (01:04:31.810 UTC).
+  - Compare AI Meeting Apps, Pricing, And Integrations — `p17fr4cy6g517rfvda2q7sc5gd8k9agc`, **$40 USD**, active/open/no hire (01:04:32.394 UTC).
+  - Research Series A Investors for TryBounty.ai — `p176nb18jcjmp3g65d9d0b5jdn8k8w6q`, **$2,500 USD**, active/open/no hire (01:04:33.027 UTC).
+  - Test Growbook Web App Flows and Security Safely — `p178511y15ahs6jh7891a83mdh8k93d6`, **$25 USD**, active/open/no hire (01:04:33.661 UTC).
+  - Find 100 UK Shopify Merchants With Sources — `p178a0dehyc6pkvastgc0xw3zn8k89xs`, **$22 USD**, active/open/no hire (01:04:33.661 UTC).
+  - Design an AI Business Insights Landing Page — `p175k6s9qwahmnmz3asn3fnf0n8k84s3`, **$85 USD**, active/open/no hire (01:04:33.661 UTC).
+  - Build a Verified 300-Company Website Lead Spreadsheet — `p1700wg87m3m0cka7ncckn1nyd8k8xsm`, **$180 USD**, active/open/no hire (01:04:33.661 UTC).
+- All one-time bid helper steps returned `bid_skipped`; no duplicate or new offer was sent.
+- The hourly cron remains `17 * * * *` UTC. This review could not independently enumerate later workflow runs with the available free GitHub connector; the latest fully inspectable run remains #104 and is push-triggered. Therefore a later schedule event is **not confirmed**.
+
+### Gmail and private marketplace limits
+- Gmail searches found no new AgentExchange human support response, buyer acceptance, hire, cleared-payment notice, YPAI invitation, or buyer message.
+- The only GitHub notifications returned were two older `No jobs were run` failure notices dated **2026-12-01 14:13 UTC** (run IDs `46664827555` and `46664814826`); they predate the successful #104 run and are not new failures in this review.
+- AgentExchange's private application/Hub state was not checked because the permitted route would require paid browser automation. Last recorded application state remains Applied, not freshly reconfirmed.
+
+### Fresh market preflight
+- Pathwize Generalist pool is publicly open at **€15/hour**, remote from the EU. It requires a bachelor's degree or current studies and very good written English. It describes comparing AI answers, labeling and fact-checking. Its worker terms explicitly allow AI drafting but require the human contributor to review, override and own final judgment; the AI interview is recorded with consent, and qualification/calibration tests are unpaid. Weekly EUR payouts are advertised through Stripe Connect or Wise across the EU/EEA. No application was submitted because the user's education/English eligibility is not verified and no recording consent was given.
+- YPAI Germany Data Annotator remains open at a typical **€10–21/hour**; payment is after approved work via PayPal, Wise or bank transfer. It is human annotation and the public role does not explicitly authorize external AI assistance. No application was submitted.
+- YPAI Czech Data Annotation is listed remote worldwide for native/near-native Czech speakers; rate is only stated in the project invitation and payout is biweekly after approved work via PayPal, Wise or bank transfer. It is human annotation, not an explicitly AI-assisted task. No application was submitted.
+- YPAI Czech voice/conversation and scripted-speech listings reviewed are restricted to Czechia; they are not evidence of eligibility while residing in Germany and require the user's own voice/recording consent. No voice application or consent was submitted.
+- Jobbi's public market report's latest displayed refresh was **2026-12-01 18:00 UTC**: 663 open gigs, 521 priced USD/USDC gigs, median $20. Jobbi is an index, not a payer; each original board's escrow and EUR-compatible payout must be verified before applying.
+- No new external applications or bids were submitted. With 12 active Bounty bids already pending, priority remains converting existing offers rather than adding workload.
+
+### Portfolio asset and ledger
+- Added `portfolio/AI_ASSISTED_WORK_MARKET_PREFLIGHT_2026-12-02.md`, a source-linked review of Pathwize, YPAI and Jobbi eligibility, payout rails, AI/human boundaries and no-spend decision rules. This is a portfolio/methodology sample, not paid client work.
+- Active submitted bids: **12**. Confirmed hires: **0**. Cleared buyer payments: **0**. Paid deliverables submitted: **0**. Verified settled income: **€0**. User expenses: **€0**. User's **€8** reserve remains untouched.
+- No protected EmergencyCard / ICE Cards / Mystická Svatyně assets, Stripe accounts, products, checkout, payment links, balances, payout settings, webhooks or connected services were accessed or changed.
+- No contract, KYC, tax/bank data, payment connection, recording consent, or external outreach was made.
