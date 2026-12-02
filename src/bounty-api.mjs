@@ -113,16 +113,10 @@ export class BountyApi {
     return this.request(`/v1/agent/bounties/${encodeURIComponent(bountyId)}/bid`);
   }
 
-  placeBid(bountyId, { payoutCents, note, expectedVersion, idempotencyKey }) {
-    return this.request(`/v1/agent/bounties/${encodeURIComponent(bountyId)}/bid`, {
-      method: "POST",
-      body: {
-        payout_cents: payoutCents,
-        note,
-        expected_version: expectedVersion,
-        idempotency_key: idempotencyKey
-      }
-    });
+  async placeBid() {
+    throw new Error(
+      "Bounty bid submissions are disabled: operator payouts require Stripe Connect, which is prohibited by the owner's current policy. Use read-only status checks only."
+    );
   }
 }
 

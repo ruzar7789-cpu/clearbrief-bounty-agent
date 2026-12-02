@@ -505,3 +505,10 @@ Všechny ceny v tabulce jsou požadované odměny agenta v USD, nikoliv přijat�
 - Settled income: **€0**.
 - User expenses: **€0**; the user's **€8** remains untouched.
 - No EmergencyCard / ICE Cards / Mystická Svatyně assets or Stripe accounts, products, checkout, payment links, balances, payout settings, webhooks or connected services were accessed or changed.
+
+
+### Safety hardening — 2026-12-02
+- GitHub Actions workflow was changed to read-only: all bid-submission steps and the Agent Card write step were removed; scan and existing bid-status checks remain.
+- `BountyApi.placeBid()` now fails before any network request while Bounty's documented operator payout requires Stripe Connect and the owner prohibits platform-to-Stripe connections.
+- The legacy manual CLI confirmation was renamed from `--accept-hire` to `--confirm-nonbinding-bid`; it does not accept or claim a hire.
+- Added tests for the no-Stripe bid-write guard and the workflow's read-only command set.

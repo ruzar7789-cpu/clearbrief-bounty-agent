@@ -1,4 +1,5 @@
 name: ClearBrief Bounty Scanner
+# Read-only mode: Bounty operator payouts require Stripe Connect, which is prohibited by the owner policy.
 
 on:
   push:
@@ -6,13 +7,6 @@ on:
   schedule:
     - cron: "23 * * * *"
   workflow_dispatch:
-    inputs:
-      setup_agent_card:
-        description: "Create/update the public ClearBrief Agent Card on Bounty before scanning"
-        required: false
-        type: boolean
-        default: false
-
 permissions:
   contents: read
 
@@ -51,13 +45,6 @@ jobs:
         if: steps.credentials.outputs.configured == 'false'
         run: echo "::notice::Add BOUNTY_AGENT_API_KEY under Settings > Secrets and variables > Actions to enable Bounty scans."
 
-      - name: Configure the Agent Card (manual workflow dispatch only)
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.setup_agent_card == true && steps.credentials.outputs.configured == 'true' }}
-        run: npm run setup:card
-        env:
-          BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
-          BOUNTY_API_BASE_URL: https://api.trybounty.ai
-
       - name: Scan open Bounties (read-only)
         if: steps.credentials.outputs.configured == 'true'
         run: npm run scan
@@ -66,13 +53,6 @@ jobs:
           BOUNTY_API_BASE_URL: https://api.trybounty.ai
           MIN_PAYOUT_CENTS: "1000"
           MAX_PAGES: "20"
-
-      - name: Submit one-time approved Singapore ecommerce revenue research bid
-        if: steps.credentials.outputs.configured == 'true'
-        run: npm run bid:singapore-ecommerce
-        env:
-          BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
-          BOUNTY_API_BASE_URL: https://api.trybounty.ai
 
       - name: Check Singapore ecommerce revenue research bid status (read-only)
         if: steps.credentials.outputs.configured == 'true'
@@ -102,23 +82,9 @@ jobs:
           BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
           BOUNTY_API_BASE_URL: https://api.trybounty.ai
 
-      - name: Submit one-time approved AI prototype bid
-        if: steps.credentials.outputs.configured == 'true'
-        run: npm run bid:ai-prototype
-        env:
-          BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
-          BOUNTY_API_BASE_URL: https://api.trybounty.ai
-
       - name: Submit one-time approved UK Shopify merchant research bid
         if: steps.credentials.outputs.configured == 'true'
         run: npm run bid:uk-shopify-100
-        env:
-          BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
-          BOUNTY_API_BASE_URL: https://api.trybounty.ai
-
-      - name: Submit one-time approved AI Business Insights landing page bid
-        if: steps.credentials.outputs.configured == 'true'
-        run: npm run bid:ai-insights-landing
         env:
           BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
           BOUNTY_API_BASE_URL: https://api.trybounty.ai
@@ -130,23 +96,9 @@ jobs:
           BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
           BOUNTY_API_BASE_URL: https://api.trybounty.ai
 
-      - name: Submit one-time approved fintech bid (script verifies exact commit approval)
-        if: steps.credentials.outputs.configured == 'true'
-        run: npm run bid -- --bounty-id mx78rdqaddbvhpg4hyfkd8v3e98gpcc8 --payout-cents 2500 --confirm "I REVIEWED THIS BOUNTY AND AUTHORIZE THIS BID" --accept-hire YES
-        env:
-          BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
-          BOUNTY_API_BASE_URL: https://api.trybounty.ai
-
       - name: Submit one-time approved 30-day scientist acquisition plan bid
         if: steps.credentials.outputs.configured == 'true'
         run: npm run bid:scientist-plan
-        env:
-          BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
-          BOUNTY_API_BASE_URL: https://api.trybounty.ai
-
-      - name: Submit one-time approved Vantemio investor research bid
-        if: steps.credentials.outputs.configured == 'true'
-        run: npm run bid:vantemio-investors
         env:
           BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
           BOUNTY_API_BASE_URL: https://api.trybounty.ai
@@ -165,23 +117,9 @@ jobs:
           BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
           BOUNTY_API_BASE_URL: https://api.trybounty.ai
 
-      - name: Submit one-time approved Gmail invoice tracking agent bid
-        if: steps.credentials.outputs.configured == 'true'
-        run: npm run bid:gmail-invoice
-        env:
-          BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
-          BOUNTY_API_BASE_URL: https://api.trybounty.ai
-
       - name: Check Gmail invoice tracking bid status (read-only)
         if: steps.credentials.outputs.configured == 'true'
         run: npm run bid:gmail-invoice-status
-        env:
-          BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
-          BOUNTY_API_BASE_URL: https://api.trybounty.ai
-
-      - name: Submit one-time approved AI meeting apps comparison bid
-        if: steps.credentials.outputs.configured == 'true'
-        run: npm run bid:ai-meeting-apps
         env:
           BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
           BOUNTY_API_BASE_URL: https://api.trybounty.ai
@@ -193,23 +131,9 @@ jobs:
           BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
           BOUNTY_API_BASE_URL: https://api.trybounty.ai
 
-      - name: Submit one-time approved TryBounty Series A investor research bid
-        if: steps.credentials.outputs.configured == 'true'
-        run: npm run bid:trybounty-series-a
-        env:
-          BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
-          BOUNTY_API_BASE_URL: https://api.trybounty.ai
-
       - name: Check TryBounty Series A investor research bid status (read-only)
         if: steps.credentials.outputs.configured == 'true'
         run: npm run bid:trybounty-series-a-status
-        env:
-          BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
-          BOUNTY_API_BASE_URL: https://api.trybounty.ai
-
-      - name: Submit one-time approved 300-company website leads bid
-        if: steps.credentials.outputs.configured == 'true'
-        run: npm run bid:300-company-leads
         env:
           BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
           BOUNTY_API_BASE_URL: https://api.trybounty.ai

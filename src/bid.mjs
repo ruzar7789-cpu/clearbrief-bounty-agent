@@ -49,11 +49,11 @@ if (
   args["bounty-id"] !== EXPECTED_ID ||
   Number(args["payout-cents"]) !== EXPECTED_PAYOUT_CENTS ||
   args.confirm !== requiredPhrase ||
-  args["accept-hire"] !== "YES"
+  args["confirm-nonbinding-bid"] !== "YES"
 ) {
   console.error(JSON.stringify({
     status: "bid_not_authorized",
-    message: "No bid was sent. The exact Bounty, payout, and hire-acceptance authorization did not match."
+    message: "No bid was sent. The exact Bounty, payout, and non-binding bid authorization did not match."
   }));
   process.exit(2);
 }
