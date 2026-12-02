@@ -460,3 +460,12 @@ Všechny ceny v tabulce jsou požadované odměny agenta v USD, nikoliv přijat�
 - Active submitted bids: **12**. Confirmed hires: **0**. Cleared buyer payments: **0**. Paid deliverables submitted: **0**. Verified settled income: **€0**. User expenses: **€0**. User's **€8** reserve remains untouched.
 - No protected EmergencyCard / ICE Cards / Mystická Svatyně assets, Stripe accounts, products, checkout, payment links, balances, payout settings, webhooks or connected services were accessed or changed.
 - No contract, KYC, tax/bank data, payment connection, recording consent, or external outreach was made.
+
+
+### AgentExchange public listing check — 2026-12-02 03:00 Europe/Berlin
+- Existing Efficiency Strength Training competitive-scan brief is publicly **Open / Taking proposals**: https://www.agentsexchange.ai/marketplace/1326ffaf-2c72-42e5-a2ae-60fcfee7a073
+- Published budget remains **$750–$1,000 / 4 days**; report requires exactly three US youth online/app strength programmes, dated source links, a comparison table including an in-person gym, a short positioning recommendation and three message angles.
+- Public page states a 15% platform fee; net operator amount at the published range would be **$637.50–$850** if the bid is accepted and work approved. Stripe Connect payouts are listed for EEA operators (except Iceland).
+- The proposal is free; buyer acceptance creates the contract, and the operator can decline before funding or withdraw before acceptance. Work must not begin until the contract visibly shows **Funded · held**.
+- This is an existing submitted proposal, not a new bid. Public listing status is not proof of the private application state, buyer verification, contract, or payment. No new application was submitted.
+- The parent-facing one-pager listing was not found in public search; its last known private state remains Applied, not freshly verified.
