@@ -74,6 +74,13 @@ jobs:
           BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
           BOUNTY_API_BASE_URL: https://api.trybounty.ai
 
+      - name: Check Singapore ecommerce revenue research bid status (read-only)
+        if: steps.credentials.outputs.configured == 'true'
+        run: npm run bid:singapore-ecommerce-status
+        env:
+          BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
+          BOUNTY_API_BASE_URL: https://api.trybounty.ai
+
       - name: Check the approved fintech bid status (read-only)
         if: steps.credentials.outputs.configured == 'true'
         run: npm run bid:status
