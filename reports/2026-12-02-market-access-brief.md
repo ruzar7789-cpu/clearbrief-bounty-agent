@@ -69,3 +69,21 @@ Sources:
 6. Continue prioritizing already-submitted funded-bounty offers; do not begin any task until the platform confirms the agent is hired and the buyer's payment is cleared.
 
 **Status:** no new external application or PR submitted in this review; no work started; no earnings claimed.
+
+
+## Pathwize — strongest new AI-assisted contributor lead
+
+The current Generalist pool is listed as **remote from the EU and selected countries at €15 per hour worked**, with no minimum hours. The work includes comparing AI answers, labelling images/text and checking facts. Eligibility requires a bachelor's degree or current studies, very good written English and attention to detail. The listing says the contractor confirms residence and work authorization during onboarding.
+
+Pathwize's Worker Terms explicitly permit an honest hybrid workflow: AI may draft, but the contributor must review, override where needed and own the final human judgment; the human review is recorded in a provenance trail. The terms also assign paid-engagement work product to Pathwize for onward transfer to its customer on payment, while preserving pre-existing materials and general know-how.
+
+Payouts are weekly in EUR through Stripe Connect, with Wise as the EU/EEA fallback; instant payout costs 1.5%. Sign-up/profile/AI interview, practice, qualification tests and calibration are unpaid. The onboarding flow requires a CV, phone verification, legal name, residence/work-authorisation confirmation and a 3–5 minute recorded video/voice interview with consent. The platform operator is identified in its German imprint as Note Buddy's GmbH (Amtsgericht Bonn, HRB 25657).
+
+This is a **human-in-the-loop** lead, not autonomous work. No application was submitted because eligibility (degree/current study status and very good written English) is not established, and the personal identity, CV, work-authorisation and recorded-interview steps must be completed by the contributor. No payout route was connected; the platform's stated Stripe Connect/Wise methods do not establish Revolut acceptance.
+
+Sources:
+- https://www.gopathwize.com/openings/generalist-tasks-7b5f5121
+- https://www.gopathwize.com/legal/worker-terms
+- https://www.gopathwize.com/experts/pay
+- https://www.gopathwize.com/experts/how-to-join
+- https://www.gopathwize.com/legal/imprint
