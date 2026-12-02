@@ -27,8 +27,9 @@ test("workflow keeps least-privilege repository permissions and never prints sec
 
 
 
+
 test("workflow is read-only and contains no bid submission or hire-acceptance step", () => {
-  const commands = [...workflow.matchAll(/^\\s*run:\\s*npm run ([^\\s]+)/gm)].map(match => match[1]);
+  const commands = [...workflow.matchAll(/^\s*run:\s*npm run ([^\s]+)/gm)].map(match => match[1]);
   const isReadOnly = command =>
     command === "scan" ||
     command === "check:ai-prototype" ||
@@ -38,8 +39,8 @@ test("workflow is read-only and contains no bid submission or hire-acceptance st
   assert.ok(commands.some(command => command.endsWith("-status") || command === "bid:status"),
     "workflow must keep read-only bid-status checks");
   for (const command of commands) {
-    assert.ok(isReadOnly(command), `non-read-only npm script in workflow: ${command}`);
+    assert.ok(isReadOnly(command), \`non-read-only npm script in workflow: \${command}\`);
   }
-  assert.doesNotMatch(workflow, /^\\s*- name:\\s*Submit\\b/im);
+  assert.doesNotMatch(workflow, /^\s*- name:\s*Submit\b/im);
   assert.doesNotMatch(workflow, /accept-hire|--accept-hire|setup_agent_card/i);
 });
