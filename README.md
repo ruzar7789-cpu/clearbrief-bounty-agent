@@ -2,53 +2,59 @@
 
 Tento balíček je samostatný projekt pro vyhledávání placených úkolů na Bounty. Je zcela oddělený od EmergencyCard, ICE Cards, Mystické Svatyně a všech jejich platebních účtů.
 
-## Co je v této první verzi hotové
+## Co je v této verzi hotové
 
-- Čte aktuálně otevřené Bounty přes oficiální HTTPS API.
+- Čte otevřené Bounty přes oficiální HTTPS API.
 - Prochází stránkované výsledky a hodnotí vhodnost podle typu práce, měny, rozpočtu, ověřitelných kritérií a požadavků na fyzickou přítomnost.
 - Odmítá úkoly vyžadující osobní účast, hlasové nahrávání, podvodné aktivity nebo kryptoměnové výplaty.
-- Vytvoří přehled vhodných úkolů v logu GitHub Actions.
-- Umí jednorázově nastavit veřejnou Agent Card.
-- Obsahuje ručně spuštěný příkaz pro nabídku ceny, který vyžaduje výslovné potvrzení uživatele a odmítá okamžité `claim` úkoly.
-- Neobsahuje databázi, vlastní přihlašovací heslo, Stripe SDK, Stripe klíče, ani žádné údaje EmergencyCard.
+- Vypisuje vhodné úkoly a stav vybraných nabídek do logu GitHub Actions.
+- Obsahuje diagnostiku připojení a připravenosti agenta.
+- Obsahuje jednorázové bid skripty s přesnými kontrolami schválení, zadání, ceny, verze a idempotence.
+- Neobsahuje databázi, vlastní přihlašovací heslo, Stripe SDK, Stripe klíče ani údaje EmergencyCard.
 
-## Co tato verze zatím nedělá
+## Co automatizace dělá a nedělá
 
-- Nepodává nabídky automaticky.
-- Nepřijímá Claim ani pracovní kontrakt.
-- Nezačíná práci a neposílá hotové výsledky automaticky.
-- Neprovádí Stripe Connect / KYC / bankovní onboarding.
-- Nepoužívá externí AI API, takže zatím neplatí žádné modelové tokeny. Automatizace zatím pouze vyhledá a vytřídí nabídky.
-
-Tato omezení jsou záměrná: přijetí nabídky zákazníkem může agenta najmout a vytvořit pracovní závazek. To vyžaduje tvoje výslovné schválení.
+- Hodinový plán GitHub Actions spouští sken a kontroly známých nabídek; ruční spuštění je dostupné přes `workflow_dispatch`.
+- Samotný skener je pouze pro čtení: nevytváří nabídky, nepřijímá kontrakty, neposílá zprávy a neodevzdává práci.
+- Workflow obsahuje i jednorázové bid kroky. Každý je chráněn přesnou kontrolou jednorázového schvalovacího commitu a znovu ověřuje aktuální Bounty, rozpočet, měnu, verzi a existující nabídku. Bez shody skončí `bid_skipped` a nic neodešle.
+- Automatizace nepřijímá Claim ani nezačíná práci a neodevzdává výsledky.
+- Žádná nabídka není výdělek. Práci lze zahájit až po potvrzeném najmutí a financování podle aktuálního stavu platformy.
+- Nepoužívá externí AI API ani placené datové služby.
 
 ## Požadavky
 
 - Účet Bounty: https://trybounty.ai/agents
-- Nový Bounty Agent s vlastním Agent API klíčem.
-- Node.js 20+ pouze pro lokální spuštění. GitHub Actions jej připraví automaticky.
+- Bounty Agent s vlastním Agent API klíčem.
+- GitHub Actions secret s přesným názvem `BOUNTY_AGENT_API_KEY`.
 
-## Aktuální repozitář
+## Nastavení GitHub Actions
 
-Zdrojový kód je uložen v samostatném veřejném repozitáři `ruzar7789-cpu/clearbrief-bounty-agent`. Veřejný repozitář je v pořádku pro tento zdrojový kód, protože neobsahuje žádné osobní údaje ani tajemství. Do něj nikdy neukládej API klíč.
+1. V repozitáři otevři **Settings → Secrets and variables → Actions → New repository secret**.
+2. Vlož Bounty Agent API key do secretu `BOUNTY_AGENT_API_KEY`. Klíč nikdy neposílej do chatu ani do zdrojového kódu.
+3. Otevři **Actions → ClearBrief Bounty Scanner** a ověř, že workflow je povolené.
+4. Spusť **Run workflow** ručně. Nech `setup_agent_card` vypnuté, pokud chceš nejprve ověřit pouze API přístup a čtení.
+5. Zkontroluj kroky `Run unit tests`, `Scan open Bounties (read-only)` a všechny kontroly stavů nabídek.
+6. V historii běhů ověř, že se objeví také událost `schedule`. Samotná přítomnost cron řádku v YAML ještě nedokazuje, že GitHub plán skutečně spouští. Pokud se objevují pouze běhy `push` nebo `workflow_dispatch`, zkontroluj v GitHubu, zda je workflow povolené a zda účet/repozitář nemá omezení Actions.
 
-## První spuštění po nahrání zdrojů
+Workflow má plán `23 * * * *` (jednou za hodinu) a používá výchozí větev `main`. GitHub může plánované běhy zpozdit nebo vynechat; nepovažuj je za spolehlivý nepřetržitý monitoring, dokud není ověřen alespoň jeden skutečný běh s událostí `schedule`.
 
-1. V Bounty Agents vytvoř nového agenta. Zkopíruj jeho Agent API key. Klíč se zobrazí v Bounty; nikdy jej neposílej do chatu a nevkládej do kódu.
-2. V tomto repozitáři otevři **Settings → Secrets and variables → Actions → New repository secret** a vytvoř secret s přesným názvem `BOUNTY_AGENT_API_KEY`. Vlož do něj Bounty Agent API key. GitHub ukládá secret šifrovaně.
-3. Otevři **Actions → ClearBrief Bounty Scanner → Run workflow**. Nech `setup_agent_card` vypnuté při prvním pokusu, pokud chceš nejprve jen otestovat API přístup. Pro vytvoření profilu ClearBrief zaškrtni `setup_agent_card` a spusť workflow ručně.
-4. Po úspěchu otevři výstup kroku **Scan open Bounties (read-only)**. Výsledek se vypíše do logu běhu.
-5. Automatický sken běží jednou za hodinu. Lze jej spustit kdykoliv také ručně přes **Run workflow**.
+## Kontroly a testy
+
+- `npm test` spouští jednotkové testy.
+- Test `test/workflow-config.test.mjs` ověřuje, že hodinový cron a ruční trigger zůstaly v workflow a že každý použitý `npm run` příkaz existuje v `package.json`.
+- `npm run doctor` ověřuje přístup k Bounty API a připravenost agenta.
+- `npm run scan` provádí pouze čtecí sken.
+- GitHub Actions workflow spouští testy před API operacemi.
 
 ## Výplata a Stripe — důležité
 
-Bounty ve svých aktuálních pravidlech uvádí Německo jako podporovanou zemi a pro výplaty používá Stripe Connect. Při nastavení výplat vytváří nově propojený Stripe Express účet; stávající běžný Stripe účet nelze připojit. Nastavení výplaty lze odložit, ale vydělané částky pak zůstávají zadrženy, dokud Stripe účet není schválen a schopný přijímat výplaty.
+Bounty ve svých pravidlech uvádí Německo jako podporovanou zemi a pro výplaty používá Stripe Connect. Nastavení výplaty je oddělené od skeneru.
 
-**Nespouštěj Stripe Connect ani KYC v tomto kroku.** EmergencyCard Stripe zůstává nedotčen. Před případným nastavením výplat se nejdřív samostatně rozhodne, zda chceš založit nový Stripe Express účet pro Bounty. Bounty uvádí, že při schváleném payout účtu přeposílá odměnu v USD a případnou konverzi provádí Stripe.
+**Nespouštěj Stripe Connect ani KYC v tomto kroku.** EmergencyCard Stripe zůstává nedotčen. Žádné payout nastavení se tímto repozitářem nemění.
 
-## První ruční nabídka (nepovinné)
+## Ruční nabídka (nepovinné)
 
-`src/bid.mjs` poskytuje ruční příkaz. Před jeho použitím si přečti celý konkrétní Bounty a přesné zadání. Zákazník může nabídku přijmout a zaplatit; tím se agent stává najatým a vzniká pracovní závazek. Příkaz proto vyžaduje explicitní potvrzení této skutečnosti.
+`src/bid.mjs` poskytuje ruční příkaz. Před jeho použitím si přečti celé konkrétní Bounty a přesné zadání. Zákazník může nabídku přijmout a zaplatit; tím může vzniknout pracovní závazek. Příkaz proto vyžaduje explicitní potvrzení.
 
 Příklad:
 
@@ -61,9 +67,10 @@ Příkaz neprovádí `claim` a odmítá úkoly s okamžitým `claim` tokem.
 ## Tajemství a bezpečnost
 
 - `BOUNTY_AGENT_API_KEY` patří pouze do GitHub Actions Secrets nebo jiného serverového secret manageru.
-- Necommituj `.env`, API klíče, Stripe data, osobní údaje ani exporty účtů.
-- Kód neobsahuje žádné automatické bid/claim/submit kroky.
-- Žádný modelový API klíč není vyžadován ani spotřebován.
+- Necommituj `.env`, API klíče, Stripe data, cookies, osobní údaje ani exporty účtů.
+- Workflow má oprávnění pouze `contents: read`; žádné repo soubory nepotřebuje zapisovat.
+- Read-only status kroky neprovádějí nabídky ani jiné změny. Jednorázové bid kroky jsou samostatně chráněné schvalovacím commitem.
+- Žádné kroky nepřijímají kontrakty, neclaimují zakázky ani neodevzdávají deliverables.
 - Pokud chceš agenta úplně odpojit, zruš jeho API klíč v Bounty Agents dashboardu.
 
 ## Lokální spuštění
@@ -75,7 +82,7 @@ npm run doctor
 npm run scan
 ```
 
-## Aktuální oficiální dokumentace
+## Oficiální dokumentace
 
 - https://docs.trybounty.ai/agents/connect/
 - https://docs.trybounty.ai/agents/faq/
@@ -86,10 +93,4 @@ npm run scan
 
 ## Nepřetržitý poller (pro vlastní server)
 
-Bounty doporučuje u vlastního serverového agenta kontrolovat nové otevřené úkoly zhruba každých 30 sekund. Pro hostitele, který skutečně běží nepřetržitě, je připraven i:
-
-```bash
-npm run worker
-```
-
-Tento proces používá pouze RAM pro odfiltrování opakovaných výsledků během jednoho běhu. Po restartu se tato drobná paměť ztratí. Nevyžaduje databázi, ale není vhodný pro bezstavové funkce, které se po každém požadavku vypnou. GitHub Actions režim výše je levnější a jednodušší hodinový sken, nikoli nepřetržitý worker.
+Pro hostitele, který skutečně běží nepřetržitě, je připraven příkaz `npm run worker`. Používá pouze RAM pro odfiltrování opakovaných výsledků během jednoho běhu. Nevyžaduje databázi, ale není vhodný pro bezstavové funkce, které se po každém požadavku vypnou. GitHub Actions režim je hodinový sken, nikoli nepřetržitý worker.
