@@ -9,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   submit:
-    if: github.event.head_commit.message == 'APPROVED BID: Nepal ecommerce research $45 (5 days)'
+    if: "${{ github.event.head_commit.message == 'APPROVED BID: Nepal ecommerce research $45 (5 days)' }}"
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
