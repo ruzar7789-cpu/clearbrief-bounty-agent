@@ -19,8 +19,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Install locked dependencies
-        run: npm ci
       - name: Run full test suite before any bid
         run: npm test
       - name: Submit the exact approved non-binding bid
