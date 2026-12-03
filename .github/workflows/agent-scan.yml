@@ -1,5 +1,5 @@
 name: ClearBrief Bounty Scanner
-# Read-only mode: Bounty operator payouts require Stripe Connect, which is prohibited by the owner policy.
+# Scheduled scanner is read-only. Bid submission remains explicit and approval-gated in dedicated scripts.
 
 on:
   push:
