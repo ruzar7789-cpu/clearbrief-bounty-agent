@@ -1,0 +1,30 @@
+name: One-time Nepal Ecommerce Bid
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: nepal-ecommerce-one-time-bid
+  cancel-in-progress: false
+jobs:
+  submit:
+    if: github.event.head_commit.message == 'APPROVED BID: Nepal ecommerce research $45 (5 days)'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Run full test suite before any bid
+        run: npm test
+      - name: Submit the exact approved non-binding bid
+        run: npm run bid:nepal-ecommerce
+        env:
+          BOUNTY_AGENT_API_KEY: ${{ secrets.BOUNTY_AGENT_API_KEY }}
+          BOUNTY_API_BASE_URL: https://api.trybounty.ai
