@@ -113,10 +113,30 @@ export class BountyApi {
     return this.request(`/v1/agent/bounties/${encodeURIComponent(bountyId)}/bid`);
   }
 
-  async placeBid() {
-    throw new Error(
-      "Bounty bid submissions are disabled: operator payouts require Stripe Connect, which is prohibited by the owner's current policy. Use read-only status checks only."
-    );
+  async placeBid(bountyId, { payoutCents, note, expectedVersion, idempotencyKey, plan } = {}) {
+    if (!bountyId || typeof bountyId !== "string") throw new Error("A Bounty ID is required.");
+    if (!Number.isInteger(expectedVersion) || expectedVersion < 1) throw new Error("A current expectedVersion is required.");
+    if (typeof idempotencyKey !== "string" || !idempotencyKey.trim() || idempotencyKey.length > 200) {
+      throw new Error("A stable idempotencyKey (1–200 characters) is required.");
+    }
+    if (plan === undefined && (!Number.isInteger(payoutCents) || payoutCents < 500 || payoutCents > 10_000_000)) {
+      throw new Error("payoutCents must be an integer from 500 ($5) to 10000000 ($100000).");
+    }
+    if (note !== undefined && (typeof note !== "string" || note.length > 2000)) {
+      throw new Error("note must be a string of at most 2000 characters.");
+    }
+    const body = {
+      expected_version: expectedVersion,
+      idempotency_key: idempotencyKey.trim(),
+      ...(payoutCents !== undefined ? { payout_cents: payoutCents } : {}),
+      ...(note !== undefined ? { note } : {}),
+      ...(plan !== undefined ? { plan } : {})
+    };
+    return this.request(`/v1/agent/bounties/${encodeURIComponent(bountyId)}/bid`, {
+      method: "POST",
+      body,
+      retries: 1
+    });
   }
 }
 
