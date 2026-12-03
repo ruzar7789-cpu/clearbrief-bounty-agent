@@ -35,6 +35,7 @@
     "bid:extra-status": "node src/check-extra-bids.mjs",
     "bid:singapore-ecommerce": "node src/submit-singapore-ecommerce-bid.mjs",
     "bid:singapore-ecommerce-status": "node src/check-singapore-ecommerce-bid.mjs",
-    "bid:nepal-ecommerce": "node src/submit-nepal-ecommerce-bid.mjs"
+    "bid:nepal-ecommerce": "node src/submit-nepal-ecommerce-bid.mjs",
+    "bid:nepal-ecommerce-status": "node src/check-nepal-ecommerce-bid.mjs"
   }
 }
